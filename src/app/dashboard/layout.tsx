@@ -1,0 +1,50 @@
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarFooter,
+  SidebarInset,
+} from '@/components/ui/sidebar';
+import { Logo } from '@/components/icons';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { DashboardNav } from '@/components/dashboard-nav';
+import { DashboardHeader } from '@/components/dashboard-header';
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarHeader>
+          <div className="flex items-center gap-2">
+            <Logo className="size-8 text-primary" />
+            <h1 className="text-xl font-headline font-semibold">Bro Ball</h1>
+          </div>
+        </SidebarHeader>
+        <SidebarContent>
+          <DashboardNav />
+        </SidebarContent>
+        <SidebarFooter>
+          <div className="flex items-center gap-3">
+            <Avatar className="size-8">
+              <AvatarImage src="https://placehold.co/40x40.png" alt="User" data-ai-hint="profile avatar" />
+              <AvatarFallback>BB</AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col">
+              <span className="text-sm font-medium text-sidebar-foreground">Big Bro</span>
+              <span className="text-xs text-sidebar-foreground/70">Online</span>
+            </div>
+          </div>
+        </SidebarFooter>
+      </Sidebar>
+      <SidebarInset>
+        <DashboardHeader />
+        <main className="flex-1 p-4 md:p-6 lg:p-8">{children}</main>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
