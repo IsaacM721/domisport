@@ -1,5 +1,5 @@
 import { GameCard, type Game } from '@/components/game-card';
-import { Futbol, Volleyball } from 'lucide-react';
+import { Orbit, Volleyball, Disc, Waves, CircleDot } from 'lucide-react';
 import { FrisbeeIcon } from '@/components/icons';
 
 const games: Game[] = [
@@ -8,13 +8,14 @@ const games: Game[] = [
     title: "Sunset Soccer Showdown",
     subtitle: "Casual 5-a-side match as the sun goes down. All welcome!",
     sport: "Soccer",
-    icon: <Futbol className="size-4 shrink-0 text-accent" />,
+    icon: <Orbit className="size-4 shrink-0 text-accent" />,
     location: "City Park, Field 2",
     level: "Intermediate",
     players: 8,
     maxPlayers: 10,
     image: "https://placehold.co/400x200.png",
     hashtags: ["#Soccer", "#PickupSoccer", "#CityPark", "#5v5"],
+    dataAiHint: "soccer game action"
   },
   {
     id: 2,
@@ -28,33 +29,64 @@ const games: Game[] = [
     maxPlayers: 8,
     image: "https://placehold.co/400x200.png",
     hashtags: ["#Volleyball", "#BeachVibes", "#NorthBeach", "#FunInTheSun"],
+    dataAiHint: "beach volleyball"
   },
   {
     id: 3,
     title: "Ultimate Frisbee Flow",
     subtitle: "Huck it, catch it, score it. Fast-paced ultimate action.",
     sport: "Ultimate Frisbee",
-    icon: <FrisbeeIcon className="size-4 shrink-0 text-accent" />,
+    icon: <Disc className="size-4 shrink-0 text-accent" />,
     location: "University Fields",
     level: "Advanced",
     players: 12,
     maxPlayers: 14,
     image: "https://placehold.co/400x200.png",
     hashtags: ["#UltimateFrisbee", "#HuckIt", "#DiscLife", "#CollegeTown"],
+    dataAiHint: "ultimate frisbee game"
   },
    {
     id: 4,
     title: "Midday Kickabout",
     subtitle: "Lunch break soccer session to recharge your day.",
     sport: "Soccer",
-    icon: <Futbol className="size-4 shrink-0 text-accent" />,
+    icon: <Orbit className="size-4 shrink-0 text-accent" />,
     location: "Downtown Rec Center",
     level: "All Levels",
     players: 3,
     maxPlayers: 12,
     image: "https://placehold.co/400x200.png",
     hashtags: ["#LunchtimeSoccer", "#SoccerBreak", "#Downtown", "#AllLevels"],
+    dataAiHint: "people playing soccer"
   },
+  {
+    id: 5,
+    title: "Hoops at Dusk",
+    subtitle: "3-on-3 pickup basketball. Bring your A-game!",
+    sport: "Basketball",
+    icon: <CircleDot className="size-4 shrink-0 text-accent" />,
+    location: "Westwood Court",
+    level: "Intermediate",
+    players: 4,
+    maxPlayers: 6,
+    image: "https://placehold.co/400x200.png",
+    hashtags: ["#Basketball", "#3v3", "#Streetball", "#Westwood"],
+    dataAiHint: "basketball court"
+  },
+  {
+    id: 6,
+    title: "Serve & Volley",
+    subtitle: "Friendly tennis doubles match. All skill levels welcome.",
+    sport: "Tennis",
+    icon: <Waves className="size-4 shrink-0 text-accent" />,
+    location: "Community Tennis Center",
+    level: "All Levels",
+    players: 2,
+    maxPlayers: 4,
+    image: "https://placehold.co/400x200.png",
+    hashtags: ["#Tennis", "#Doubles", "#Community", "#FriendlyMatch"],
+    dataAiHint: "tennis players"
+  }
 ];
 
 export default function GamesPage() {

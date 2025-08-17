@@ -11,7 +11,7 @@ export interface Game {
   id: number;
   title: string;
   subtitle: string;
-  sport: 'Soccer' | 'Volleyball' | 'Ultimate Frisbee';
+  sport: string;
   icon: ReactNode;
   location: string;
   level: string;
@@ -19,6 +19,7 @@ export interface Game {
   maxPlayers: number;
   image: string;
   hashtags: string[];
+  dataAiHint: string;
 }
 
 interface GameCardProps {
@@ -36,7 +37,7 @@ export function GameCard({ game }: GameCardProps) {
           width={400}
           height={200}
           className="w-full h-40 object-cover"
-          data-ai-hint="sports game action"
+          data-ai-hint={game.dataAiHint}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         <div className="absolute bottom-0 p-4">
