@@ -19,7 +19,6 @@ export interface Game {
   players: number;
   maxPlayers: number;
   image: string;
-  hashtags: string[];
   dataAiHint: string;
   host: string;
   cost: string;
@@ -80,11 +79,6 @@ export function GameCard({ game }: GameCardProps) {
             <Users className="size-4 shrink-0" />
             <span>{game.players} / {game.maxPlayers} jugadores</span>
           </div>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2">
-            {game.hashtags.map((tag) => (
-              <Badge key={tag} variant="secondary" className="bg-accent/20 text-accent-foreground">{tag}</Badge>
-            ))}
         </div>
       </CardContent>
       <CardFooter className="p-4 pt-0">
