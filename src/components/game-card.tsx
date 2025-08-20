@@ -48,7 +48,7 @@ export function GameCard({ game }: GameCardProps) {
           <CardTitle className="font-headline text-2xl text-white">{game.title}</CardTitle>
           <CardDescription className="text-gray-200">{game.subtitle}</CardDescription>
         </div>
-        <Badge className="absolute top-2 right-2" variant={game.gender === 'Femenino' ? 'destructive' : game.gender === 'Masculino' ? 'secondary' : 'default' }>{game.gender}</Badge>
+        <Badge className="absolute top-2 right-2" variant={game.cost.toLowerCase() === 'gratis' ? 'secondary' : 'default'}>{game.cost}</Badge>
       </CardHeader>
       <CardContent className="p-4 flex-grow">
         <div className="flex flex-col gap-3">
