@@ -1,13 +1,13 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { GameCard, type Game } from '@/components/game-card';
-import { Orbit, Volleyball, Disc, Waves, CircleDot, Search, Filter } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Orbit, Volleyball, Disc, Waves, CircleDot, Search, Filter, Rocket, Footprints, Zap } from 'lucide-react';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 const allGames: Game[] = [
   {
@@ -105,84 +105,144 @@ const allGames: Game[] = [
     host: "Laura F.",
     cost: "RD$500",
     gender: "Femenino"
-  }
+  },
+  {
+    id: 7,
+    title: "Pádel Nocturno",
+    subtitle: "Juego de pádel bajo las luces. Trae tu pala y buena vibra.",
+    sport: "Pádel",
+    icon: <Zap className="size-4 shrink-0 text-accent" />,
+    location: "Padel Zone",
+    level: "Intermedio",
+    players: 3,
+    maxPlayers: 4,
+    image: "https://placehold.co/400x200.png",
+    dataAiHint: "padel tennis",
+    host: "Sofia V.",
+    cost: "RD$300",
+    gender: "Mixto"
+    },
+    {
+    id: 8,
+    title: "Carrera Matutina 5K",
+    subtitle: "Corre con nosotros por el malecón. ¡Perfecto para empezar el día!",
+    sport: "Running",
+    icon: <Footprints className="size-4 shrink-0 text-accent" />,
+    location: "Malecón de Santo Domingo",
+    level: "Todos",
+    players: 15,
+    maxPlayers: 30,
+    image: "https://placehold.co/400x200.png",
+    dataAiHint: "people running",
+    host: "Runners Club RD",
+    cost: "Gratis",
+    gender: "Mixto"
+    },
+    {
+    id: 9,
+    title: "Toque de Bandera",
+    subtitle: "Fútbol americano sin contacto. ¡Velocidad y estrategia!",
+    sport: "Flag Football",
+    icon: <Rocket className="size-4 shrink-0 text-accent" />,
+    location: "Campo Alterno",
+    level: "Principiante",
+    players: 7,
+    maxPlayers: 10,
+    image: "https://placehold.co/400x200.png",
+    dataAiHint: "flag football",
+    host: "David J.",
+    cost: "RD$150",
+    gender: "Masculino"
+    }
 ];
 
-export default function GamesPage() {
-  const [games, setGames] = useState<Game[]>(allGames);
-  const [locationFilter, setLocationFilter] = useState('');
+const FilterToggleGroup = ({ title, options, value, onValueChange }: { title: string, options: {value: string, label: string}[], value: string, onValueChange: (value: string) => void }) => (
+    <div className="flex items-center gap-2">
+        <h3 className="text-sm font-medium text-muted-foreground">{title}:</h3>
+        <ToggleGroup type="single" value={value} onValueChange={onValueChange} className="justify-start">
+            {options.map(opt => (
+                <ToggleGroupItem key={opt.value} value={opt.value} size="sm" variant="outline" className="text-xs h-7">
+                    {opt.label}
+                </ToggleGroupItem>
+            ))}
+        </ToggleGroup>
+    </div>
+);
 
-  // Dummy filter handlers for now
-  const handleFilterChange = () => {
-    // In a real app, you would filter `allGames` based on all filter values
-    // and then call `setGames` with the result.
-    let filteredGames = allGames;
-    if (locationFilter) {
-      filteredGames = filteredGames.filter(game =>
-        game.location.toLowerCase().includes(locationFilter.toLowerCase())
-      );
-    }
-    setGames(filteredGames);
-  };
+export default function GamesPage() {
+  const [sportFilter, setSportFilter] = useState('all');
+  const [genderFilter, setGenderFilter] = useState('all');
+  const [levelFilter, setLevelFilter] = useState('all');
+  const [costFilter, setCostFilter] = useState('all');
+  
+  const sports = useMemo(() => ['all', ...Array.from(new Set(allGames.map(g => g.sport)))], []);
+
+  const filteredGames = useMemo(() => {
+    return allGames.filter(game => {
+      const sportMatch = sportFilter === 'all' || game.sport === sportFilter;
+      const genderMatch = genderFilter === 'all' || game.gender === genderFilter;
+      const levelMatch = levelFilter === 'all' || game.level === levelFilter;
+      const costMatch = costFilter === 'all' || (costFilter === 'free' && game.cost.toLowerCase() === 'gratis') || (costFilter === 'paid' && game.cost.toLowerCase() !== 'gratis');
+      return sportMatch && genderMatch && levelMatch && costMatch;
+    });
+  }, [sportFilter, genderFilter, levelFilter, costFilter]);
   
   return (
     <div className="animate-in fade-in-50 duration-500 space-y-6">
-      <Card>
-        <CardContent className="p-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div className="lg:col-span-2">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                <Input 
-                  placeholder="Filtrar por ubicación..."
-                  className="pl-9"
-                  value={locationFilter}
-                  onChange={(e) => setLocationFilter(e.target.value)}
-                />
-              </div>
-            </div>
-            <Select>
-              <SelectTrigger><SelectValue placeholder="Género" /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Cualquiera</SelectItem>
-                <SelectItem value="male">Masculino</SelectItem>
-                <SelectItem value="female">Femenino</SelectItem>
-                <SelectItem value="mixed">Mixto</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select>
-              <SelectTrigger><SelectValue placeholder="Nivel de Habilidad" /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Todos</SelectItem>
-                <SelectItem value="beginner">Principiante</SelectItem>
-                <SelectItem value="intermediate">Intermedio</SelectItem>
-                <SelectItem value="advanced">Avanzado</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select>
-              <SelectTrigger><SelectValue placeholder="Costo" /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Cualquiera</SelectItem>
-                <SelectItem value="free">Gratis</SelectItem>
-                <SelectItem value="paid">Pagado</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-           <div className="mt-4 flex justify-end">
-            <Button onClick={handleFilterChange}>
-              <Filter className="mr-2 size-4"/>
-              Aplicar Filtros
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+        <Card>
+            <CardContent className="p-2">
+                <ScrollArea>
+                    <div className="flex space-x-4 pb-2">
+                       <FilterToggleGroup 
+                            title="Deporte"
+                            options={sports.map(s => ({ value: s, label: s === 'all' ? 'Todos' : s }))}
+                            value={sportFilter}
+                            onValueChange={(value) => value && setSportFilter(value)}
+                        />
+                         <FilterToggleGroup 
+                            title="Género"
+                            options={[
+                                { value: 'all', label: 'Todos' },
+                                { value: 'Masculino', label: 'Masculino' },
+                                { value: 'Femenino', label: 'Femenino' },
+                                { value: 'Mixto', label: 'Mixto' },
+                            ]}
+                            value={genderFilter}
+                            onValueChange={(value) => value && setGenderFilter(value)}
+                        />
+                         <FilterToggleGroup 
+                            title="Nivel"
+                            options={[
+                                { value: 'all', label: 'Todos' },
+                                { value: 'Principiante', label: 'Principiante' },
+                                { value: 'Intermedio', label: 'Intermedio' },
+                                { value: 'Avanzado', label: 'Avanzado' },
+                            ]}
+                            value={levelFilter}
+                            onValueChange={(value) => value && setLevelFilter(value)}
+                        />
+                        <FilterToggleGroup 
+                            title="Costo"
+                            options={[
+                                { value: 'all', label: 'Todos' },
+                                { value: 'free', label: 'Gratis' },
+                                { value: 'paid', label: 'Pagado' },
+                            ]}
+                            value={costFilter}
+                            onValueChange={(value) => value && setCostFilter(value)}
+                        />
+                    </div>
+                    <ScrollBar orientation="horizontal" />
+                </ScrollArea>
+            </CardContent>
+        </Card>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {games.map((game) => (
+        {filteredGames.map((game) => (
           <GameCard key={game.id} game={game} />
         ))}
       </div>
-       {games.length === 0 && (
+       {filteredGames.length === 0 && (
         <div className="text-center col-span-full py-12">
             <p className="text-muted-foreground">No se encontraron juegos con esos filtros. ¡Intenta con otros!</p>
         </div>
