@@ -3,11 +3,17 @@
 
 import { useState, useMemo } from 'react';
 import { GameCard, type Game } from '@/components/game-card';
-import { Orbit, Volleyball, Disc, Waves, CircleDot, Search, Filter, Rocket, Footprints, Zap } from 'lucide-react';
+import { Orbit, Volleyball, Disc, Waves, CircleDot, Rocket, Footprints, Zap, Filter } from 'lucide-react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import { Button } from '@/components/ui/button';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+
 
 const allGames: Game[] = [
   {
@@ -156,17 +162,19 @@ const allGames: Game[] = [
     }
 ];
 
-const FilterToggleGroup = ({ title, options, value, onValueChange }: { title: string, options: {value: string, label: string}[], value: string, onValueChange: (value: string) => void }) => (
-    <div className="flex items-center gap-2">
-        <h3 className="text-sm font-medium text-muted-foreground">{title}:</h3>
-        <ToggleGroup type="single" value={value} onValueChange={onValueChange} className="justify-start">
-            {options.map(opt => (
-                <ToggleGroupItem key={opt.value} value={opt.value} size="sm" variant="outline" className="text-xs h-7">
-                    {opt.label}
-                </ToggleGroupItem>
-            ))}
-        </ToggleGroup>
-    </div>
+const FilterSection = ({ title, options, value, onValueChange }: { title: string, options: {value: string, label: string}[], value: string, onValueChange: (value: string) => void }) => (
+    <AccordionItem value={title}>
+        <AccordionTrigger className="text-base font-semibold">{title}</AccordionTrigger>
+        <AccordionContent>
+             <ToggleGroup type="single" value={value} onValueChange={onValueChange} className="justify-start flex-wrap">
+                {options.map(opt => (
+                    <ToggleGroupItem key={opt.value} value={opt.value} size="sm" variant="outline" className="text-xs h-8">
+                        {opt.label}
+                    </ToggleGroupItem>
+                ))}
+            </ToggleGroup>
+        </AccordionContent>
+    </AccordionItem>
 );
 
 export default function GamesPage() {
@@ -190,50 +198,47 @@ export default function GamesPage() {
   return (
     <div className="animate-in fade-in-50 duration-500 space-y-6">
         <Card>
-            <CardContent className="p-2">
-                <ScrollArea>
-                    <div className="flex space-x-4 pb-2">
-                       <FilterToggleGroup 
-                            title="Deporte"
-                            options={sports.map(s => ({ value: s, label: s === 'all' ? 'Todos' : s }))}
-                            value={sportFilter}
-                            onValueChange={(value) => value && setSportFilter(value)}
-                        />
-                         <FilterToggleGroup 
-                            title="Género"
-                            options={[
-                                { value: 'all', label: 'Todos' },
-                                { value: 'Masculino', label: 'Masculino' },
-                                { value: 'Femenino', label: 'Femenino' },
-                                { value: 'Mixto', label: 'Mixto' },
-                            ]}
-                            value={genderFilter}
-                            onValueChange={(value) => value && setGenderFilter(value)}
-                        />
-                         <FilterToggleGroup 
-                            title="Nivel"
-                            options={[
-                                { value: 'all', label: 'Todos' },
-                                { value: 'Principiante', label: 'Principiante' },
-                                { value: 'Intermedio', label: 'Intermedio' },
-                                { value: 'Avanzado', label: 'Avanzado' },
-                            ]}
-                            value={levelFilter}
-                            onValueChange={(value) => value && setLevelFilter(value)}
-                        />
-                        <FilterToggleGroup 
-                            title="Costo"
-                            options={[
-                                { value: 'all', label: 'Todos' },
-                                { value: 'free', label: 'Gratis' },
-                                { value: 'paid', label: 'Pagado' },
-                            ]}
-                            value={costFilter}
-                            onValueChange={(value) => value && setCostFilter(value)}
-                        />
-                    </div>
-                    <ScrollBar orientation="horizontal" />
-                </ScrollArea>
+            <CardContent className="p-4 md:p-6">
+                <Accordion type="multiple" className="w-full">
+                    <FilterSection 
+                        title="Deporte"
+                        options={sports.map(s => ({ value: s, label: s === 'all' ? 'Todos' : s }))}
+                        value={sportFilter}
+                        onValueChange={(value) => value && setSportFilter(value)}
+                    />
+                    <FilterSection 
+                        title="Género"
+                        options={[
+                            { value: 'all', label: 'Todos' },
+                            { value: 'Masculino', label: 'Masculino' },
+                            { value: 'Femenino', label: 'Femenino' },
+                            { value: 'Mixto', label: 'Mixto' },
+                        ]}
+                        value={genderFilter}
+                        onValueChange={(value) => value && setGenderFilter(value)}
+                    />
+                    <FilterSection 
+                        title="Nivel"
+                        options={[
+                            { value: 'all', label: 'Todos' },
+                            { value: 'Principiante', label: 'Principiante' },
+                            { value: 'Intermedio', label: 'Intermedio' },
+                            { value: 'Avanzado', label: 'Avanzado' },
+                        ]}
+                        value={levelFilter}
+                        onValueChange={(value) => value && setLevelFilter(value)}
+                    />
+                    <FilterSection 
+                        title="Costo"
+                        options={[
+                            { value: 'all', label: 'Todos' },
+                            { value: 'free', label: 'Gratis' },
+                            { value: 'paid', label: 'Pagado' },
+                        ]}
+                        value={costFilter}
+                        onValueChange={(value) => value && setCostFilter(value)}
+                    />
+                </Accordion>
             </CardContent>
         </Card>
       
