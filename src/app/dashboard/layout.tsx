@@ -10,6 +10,9 @@ import { Logo } from '@/components/icons';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { DashboardNav } from '@/components/dashboard-nav';
 import { DashboardHeader } from '@/components/dashboard-header';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { LogOut } from 'lucide-react';
 
 export default function DashboardLayout({
   children,
@@ -29,15 +32,22 @@ export default function DashboardLayout({
           <DashboardNav />
         </SidebarContent>
         <SidebarFooter>
-          <div className="flex items-center gap-3">
-            <Avatar className="size-8">
-              <AvatarImage src="https://placehold.co/40x40.png" alt="User" data-ai-hint="profile avatar" />
-              <AvatarFallback>BB</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col">
-              <span className="text-sm font-medium text-sidebar-foreground">Big Bro</span>
-              <span className="text-xs text-sidebar-foreground/70">Online</span>
+          <div className="flex items-center justify-between w-full">
+            <div className="flex items-center gap-3">
+              <Avatar className="size-8">
+                <AvatarImage src="https://placehold.co/40x40.png" alt="User" data-ai-hint="profile avatar" />
+                <AvatarFallback>BB</AvatarFallback>
+              </Avatar>
+              <div className="flex flex-col">
+                <span className="text-sm font-medium text-sidebar-foreground">Big Bro</span>
+                <span className="text-xs text-sidebar-foreground/70">Online</span>
+              </div>
             </div>
+            <Button variant="ghost" size="icon" className="text-sidebar-foreground/70" asChild>
+                <Link href="/login">
+                    <LogOut className="size-4" />
+                </Link>
+            </Button>
           </div>
         </SidebarFooter>
       </Sidebar>
