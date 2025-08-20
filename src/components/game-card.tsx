@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Users, MapPin, Trophy, UserCircle, DollarSign, Calendar } from 'lucide-react';
 import type { ReactNode } from 'react';
+import Link from 'next/link';
 
 export interface Game {
   id: number;
@@ -82,8 +83,10 @@ export function GameCard({ game }: GameCardProps) {
         </div>
       </CardContent>
       <CardFooter className="p-4 pt-0">
-        <Button className="w-full">
-          {spotsLeft > 0 ? `Unirse (${spotsLeft} cupos)` : 'Juego Lleno'}
+        <Button className="w-full" asChild>
+          <Link href={`/dashboard/games/${game.id}`}>
+            {spotsLeft > 0 ? `Ver Detalles (${spotsLeft} cupos)` : 'Juego Lleno'}
+          </Link>
         </Button>
       </CardFooter>
     </Card>

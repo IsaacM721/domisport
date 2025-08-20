@@ -1,3 +1,4 @@
+
 'use client'
 
 import { usePathname } from 'next/navigation';
@@ -11,9 +12,17 @@ const titles: Record<string, string> = {
   '/dashboard/notifications': 'Notification Center',
 };
 
+const getTitle = (pathname: string): string => {
+    if (pathname.startsWith('/dashboard/games/')) {
+        return 'Game Details';
+    }
+    return titles[pathname] || 'Bro Ball';
+}
+
+
 export function DashboardHeader() {
   const pathname = usePathname();
-  const title = titles[pathname] || 'Bro Ball';
+  const title = getTitle(pathname);
 
   return (
     <header className="flex h-16 shrink-0 items-center justify-between border-b bg-background/50 px-6 backdrop-blur-sm sticky top-0 z-30 sm:justify-start sm:gap-4">
