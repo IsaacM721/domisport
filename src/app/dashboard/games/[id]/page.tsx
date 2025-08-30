@@ -3,7 +3,8 @@
 
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
-import { allGames, type Game } from '@/lib/game-data';
+import { allGames } from '@/lib/game-data';
+import type { Game } from '@/components/game-card';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
