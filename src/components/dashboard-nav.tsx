@@ -14,7 +14,7 @@ const navItems = [
   { href: '/dashboard/create-game', label: 'Create Game', icon: Gamepad2 },
   { href: '/dashboard/games', label: 'Find Games', icon: Search },
   { href: '/dashboard/friends', label: 'Amigos', icon: Users },
-  { href: '/dashboard/notifications', label: 'Notifications', icon: Bell },
+  { href: '/dashboard/notifications', label: 'Notification Center', icon: Bell },
 ];
 
 export function DashboardNav() {
