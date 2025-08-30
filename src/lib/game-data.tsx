@@ -1,6 +1,6 @@
 
 import type { Game } from '@/components/game-card';
-import { Orbit, Volleyball, Disc, Waves, CircleDot, Rocket, Footprints, Zap } from 'lucide-react';
+import { Orbit, Volleyball, Disc, Waves, CircleDot, Rocket, Footprints, Zap, Baseball } from 'lucide-react';
 import { YogaIcon } from '@/components/icons';
 
 export const allGames: Game[] = [
@@ -134,16 +134,16 @@ export const allGames: Game[] = [
     },
     {
     id: 9,
-    title: "Toque de Bandera",
-    subtitle: "Fútbol americano sin contacto. ¡Velocidad y estrategia!",
-    sport: "Flag Football",
+    title: "Touchdown en el Parque",
+    subtitle: "¡A lanzar el ovoide! Partido de fútbol americano.",
+    sport: "Fútbol Americano",
     icon: <Rocket className="size-4 shrink-0 text-accent" />,
     location: "Campo Alterno",
     level: "Principiante",
     players: 7,
     maxPlayers: 10,
     image: "https://placehold.co/400x200.png",
-    dataAiHint: "flag football",
+    dataAiHint: "american football",
     host: "David J.",
     cost: "RD$150",
     gender: "Masculino"
@@ -163,5 +163,21 @@ export const allGames: Game[] = [
     host: "Elena M.",
     cost: "RD$350",
     gender: "Mixto"
+  },
+  {
+    id: 11,
+    title: "Home Run Derby",
+    subtitle: "¡A batear! Práctica de bateo y juego amistoso de béisbol.",
+    sport: "Béisbol",
+    icon: <Baseball className="size-4 shrink-0 text-accent" />,
+    location: "Estadio Quisqueya",
+    level: "Todos",
+    players: 9,
+    maxPlayers: 18,
+    image: "https://placehold.co/400x200.png",
+    dataAiHint: "baseball game",
+    host: "Fernando T.",
+    cost: "RD$250",
+    gender: "Masculino"
   }
 ];

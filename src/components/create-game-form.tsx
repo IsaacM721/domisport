@@ -125,7 +125,8 @@ export function CreateGameForm() {
                         <SelectItem value="Running">Running</SelectItem>
                         <SelectItem value="Yoga">Yoga</SelectItem>
                         <SelectItem value="Ultimate Frisbee">Ultimate Frisbee</SelectItem>
-                        <SelectItem value="Flag Football">Flag Football</SelectItem>
+                        <SelectItem value="Fútbol Americano">Fútbol Americano</SelectItem>
+                        <SelectItem value="Béisbol">Béisbol</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
