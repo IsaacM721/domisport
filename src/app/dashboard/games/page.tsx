@@ -14,7 +14,7 @@ import {
 import { allGames } from '@/lib/game-data';
 
 const FilterContent = ({ options, value, onValueChange }: { options: {value: string, label: string}[], value: string[], onValueChange: (value: string[]) => void }) => (
-    <ToggleGroup type="multiple" value={value} onValueChange={onValueChange} className="justify-start flex-wrap">
+    <ToggleGroup type="multiple" value={value} onValueChange={onValueChange} variant="outline" className="justify-start flex-wrap">
         {options.map(opt => (
             <ToggleGroupItem key={opt.value} value={opt.value} size="sm" variant="outline" className="text-xs h-8">
                 {opt.label}
@@ -40,9 +40,7 @@ export default function GamesPage() {
                         (costFilters.includes('free') && game.cost.toLowerCase() === 'gratis') ||
                         (costFilters.includes('paid') && game.cost.toLowerCase() !== 'gratis');
       
-      const noCostFilter = !costFilters.includes('free') && !costFilters.includes('paid');
-
-      return sportMatch && genderMatch && levelMatch && (costMatch || noCostFilter);
+      return sportMatch && genderMatch && levelMatch && costMatch;
     });
   }, [sportFilters, genderFilters, levelFilters, costFilters]);
   
