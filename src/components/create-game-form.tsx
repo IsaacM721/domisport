@@ -25,13 +25,13 @@ import { useToast } from '@/hooks/use-toast';
 import { Badge } from './ui/badge';
 
 const formSchema = z.object({
-  sport: z.string({ required_error: 'Please select a sport.' }),
-  location: z.string().min(3, 'Location must be at least 3 characters.'),
-  level: z.string({ required_error: 'Please select a skill level.' }),
-  description: z.string().min(10, 'Description must be at least 10 characters.'),
-  title: z.string().min(5, 'Title must be at least 5 characters.').max(45, 'Title must be under 45 characters.'),
-  subtitle: z.string().min(10, 'Subtitle must be at least 10 characters.').max(120, 'Subtitle must be under 120 characters.'),
-  hashtags: z.array(z.string()).min(1, 'At least one hashtag is required.'),
+  sport: z.string({ required_error: 'Por favor selecciona un deporte.' }),
+  location: z.string().min(3, 'La ubicación debe tener al menos 3 caracteres.'),
+  level: z.string({ required_error: 'Por favor selecciona un nivel.' }),
+  description: z.string().min(10, 'La descripción debe tener al menos 10 caracteres.'),
+  title: z.string().min(5, 'El título debe tener al menos 5 caracteres.').max(45, 'El título debe tener menos de 45 caracteres.'),
+  subtitle: z.string().min(10, 'El subtítulo debe tener al menos 10 caracteres.').max(120, 'El subtítulo debe tener menos de 120 caracteres.'),
+  hashtags: z.array(z.string()).min(1, 'Se requiere al menos un hashtag.'),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -57,8 +57,8 @@ export function CreateGameForm() {
     const { sport, location, level, description } = form.getValues();
     if (!sport || !location || !level || !description) {
       toast({
-        title: 'Heads up!',
-        description: 'Please fill in Sport, Location, Level, and Description before I can suggest something awesome.',
+        title: '¡Un momento!',
+        description: 'Por favor, completa Deporte, Ubicación, Nivel y Descripción para que pueda sugerirte algo increíble.',
         variant: 'destructive',
       });
       return;
@@ -71,14 +71,14 @@ export function CreateGameForm() {
       form.setValue('subtitle', result.subtitle, { shouldValidate: true });
       form.setValue('hashtags', result.hashtags, { shouldValidate: true });
       toast({
-        title: "There you go!",
-        description: "Some fresh ideas for your game listing.",
+        title: "¡Ahí lo tienes!",
+        description: "Nuevas ideas para tu partido.",
       });
     } catch (error) {
       console.error('Error suggesting game title:', error);
       toast({
-        title: 'Whoops!',
-        description: 'Something went wrong while getting suggestions. Please try again.',
+        title: '¡Uy!',
+        description: 'Algo salió mal al obtener sugerencias. Por favor, intenta de nuevo.',
         variant: 'destructive',
       });
     } finally {
@@ -89,8 +89,8 @@ export function CreateGameForm() {
   const onSubmit = (data: FormData) => {
     console.log(data);
     toast({
-      title: 'Game On!',
-      description: 'Your game has been created successfully. Time to rally the team!',
+      title: '¡Juego Creado!',
+      description: 'Tu juego ha sido creado con éxito. ¡A reunir al equipo!',
     });
     form.reset();
   };
@@ -98,8 +98,8 @@ export function CreateGameForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline">Game Details</CardTitle>
-        <CardDescription>First, give me the scoop on your game. Then, I can help you spice it up!</CardDescription>
+        <CardTitle className="font-headline">Detalles del Juego</CardTitle>
+        <CardDescription>Primero, dame los detalles de tu juego. ¡Luego, te ayudaré a darle un toque especial!</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -110,15 +110,18 @@ export function CreateGameForm() {
                 name="sport"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Sport</FormLabel>
+                    <FormLabel>Deporte</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger><SelectValue placeholder="Select a sport" /></SelectTrigger>
+                        <SelectTrigger><SelectValue placeholder="Selecciona un deporte" /></SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="Soccer">Soccer</SelectItem>
-                        <SelectItem value="Volleyball">Volleyball</SelectItem>
+                        <SelectItem value="Fútbol">Fútbol</SelectItem>
+                        <SelectItem value="Voleibol">Voleibol</SelectItem>
                         <SelectItem value="Ultimate Frisbee">Ultimate Frisbee</SelectItem>
+                        <SelectItem value="Baloncesto">Baloncesto</SelectItem>
+                        <SelectItem value="Tenis">Tenis</SelectItem>
+                        <SelectItem value="Pádel">Pádel</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -130,16 +133,16 @@ export function CreateGameForm() {
                 name="level"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Skill Level</FormLabel>
+                    <FormLabel>Nivel</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger><SelectValue placeholder="Select a skill level" /></SelectTrigger>
+                        <SelectTrigger><SelectValue placeholder="Selecciona un nivel" /></SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="Beginner">Beginner</SelectItem>
-                        <SelectItem value="Intermediate">Intermediate</SelectItem>
-                        <SelectItem value="Advanced">Advanced</SelectItem>
-                        <SelectItem value="All Levels">All Levels</SelectItem>
+                        <SelectItem value="Principiante">Principiante</SelectItem>
+                        <SelectItem value="Intermedio">Intermedio</SelectItem>
+                        <SelectItem value="Avanzado">Avanzado</SelectItem>
+                        <SelectItem value="Todos los niveles">Todos los niveles</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -152,8 +155,8 @@ export function CreateGameForm() {
               name="location"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Location</FormLabel>
-                  <FormControl><Input placeholder="e.g., City Park, Field 2" {...field} /></FormControl>
+                  <FormLabel>Ubicación</FormLabel>
+                  <FormControl><Input placeholder="Ej: Parque Mirador, Cancha 2" {...field} /></FormControl>
                   <FormMessage />
                 </FormItem>
               )}
@@ -163,9 +166,9 @@ export function CreateGameForm() {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description</FormLabel>
-                  <FormControl><Textarea placeholder="Tell players a bit about the game..." {...field} /></FormControl>
-                  <FormDescription>What's the vibe? Any special rules?</FormDescription>
+                  <FormLabel>Descripción</FormLabel>
+                  <FormControl><Textarea placeholder="Cuéntale a los jugadores un poco sobre el juego..." {...field} /></FormControl>
+                  <FormDescription>¿Cuál es la onda? ¿Alguna regla especial?</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -173,7 +176,7 @@ export function CreateGameForm() {
             
             <Button type="button" variant="outline" onClick={handleSuggest} disabled={isSuggesting} className="w-full md:w-auto">
               {isSuggesting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-              Big Bro, Help Me Out!
+              ¡Big Bro, Ayúdame!
             </Button>
             
             <div className="space-y-8 pt-8 border-t">
@@ -182,8 +185,8 @@ export function CreateGameForm() {
                     name="title"
                     render={({ field }) => (
                         <FormItem>
-                        <FormLabel>Game Title</FormLabel>
-                        <FormControl><Input placeholder="A catchy title for your game" {...field} /></FormControl>
+                        <FormLabel>Título del Juego</FormLabel>
+                        <FormControl><Input placeholder="Un título llamativo para tu juego" {...field} /></FormControl>
                         <FormMessage />
                         </FormItem>
                     )}
@@ -193,8 +196,8 @@ export function CreateGameForm() {
                     name="subtitle"
                     render={({ field }) => (
                         <FormItem>
-                        <FormLabel>Subtitle</FormLabel>
-                        <FormControl><Textarea placeholder="A short, enticing subtitle" {...field} /></FormControl>
+                        <FormLabel>Subtítulo</FormLabel>
+                        <FormControl><Textarea placeholder="Un subtítulo corto y atractivo" {...field} /></FormControl>
                         <FormMessage />
                         </FormItem>
                     )}
@@ -210,14 +213,14 @@ export function CreateGameForm() {
                                 {field.value.map((tag, i) => <Badge key={i} variant="secondary">{tag}</Badge>)}
                             </div>
                         </FormControl>
-                        <FormDescription>AI suggested hashtags to get more eyes on your game.</FormDescription>
+                        <FormDescription>Hashtags sugeridos por IA para que más gente vea tu juego.</FormDescription>
                         <FormMessage />
                         </FormItem>
                     )}
                 />
             </div>
 
-            <Button type="submit" className="w-full md:w-auto">Create Game</Button>
+            <Button type="submit" className="w-full md:w-auto">Crear Juego</Button>
           </form>
         </Form>
       </CardContent>
