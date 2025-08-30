@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Search, UserPlus, Trophy, Medal, Gamepad2, Star } from 'lucide-react';
+import { Search, UserPlus, Trophy, Medal, Gamepad2, Star, MessageCircle, ArrowRight } from 'lucide-react';
 
 interface UserProfile {
     id: number;
@@ -62,66 +62,109 @@ export function FriendFinder() {
                 </CardContent>
             </Card>
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {filteredUsers.map(user => (
-                    <Card key={user.id} className="flex flex-col">
-                        <CardHeader className="items-center text-center">
-                             <Avatar className="h-24 w-24 mb-4 border-2 border-primary">
-                                <AvatarImage src={user.avatar} alt={user.fullName} data-ai-hint="person avatar" />
-                                <AvatarFallback>{user.fullName.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                            </Avatar>
-                            <CardTitle className="font-headline text-xl">{user.fullName}</CardTitle>
-                            <CardDescription>@{user.username}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="flex-grow space-y-4">
-                            <div className="flex justify-around text-center text-sm">
-                                <div className="flex flex-col items-center">
-                                    <Gamepad2 className="h-5 w-5 mb-1 text-primary" />
-                                    <span className="font-bold">{user.gamesPlayed}</span>
-                                    <span className="text-muted-foreground text-xs">Partidos</span>
+            <div className="space-y-8">
+                 <div>
+                    <h2 className="text-2xl font-headline font-bold mb-4">Comunidades</h2>
+                     <div className="grid gap-6 md:grid-cols-2">
+                        <Card className="flex flex-col transform hover:-translate-y-1 transition-transform duration-200 ease-in-out">
+                            <CardHeader>
+                                <div className="flex items-center gap-4">
+                                     <div className="bg-primary/10 p-3 rounded-full">
+                                        <MessageCircle className="size-6 text-primary" />
+                                     </div>
+                                     <CardTitle className="font-headline text-2xl">Fútbol en SD</CardTitle>
                                 </div>
-                                <div className="flex flex-col items-center">
-                                    <Trophy className="h-5 w-5 mb-1 text-primary" />
-                                    <span className="font-bold">{user.wins}</span>
-                                    <span className="text-muted-foreground text-xs">Victorias</span>
+                                <CardDescription className="pt-2">Únete a la comunidad de fútbol en Santo Domingo para organizar partidos y conocer gente.</CardDescription>
+                            </CardHeader>
+                            <CardFooter className="mt-auto">
+                                <Button className="w-full">
+                                     Unirse al Grupo <ArrowRight className="ml-2" />
+                                </Button>
+                            </CardFooter>
+                        </Card>
+                         <Card className="flex flex-col transform hover:-translate-y-1 transition-transform duration-200 ease-in-out">
+                            <CardHeader>
+                                <div className="flex items-center gap-4">
+                                     <div className="bg-primary/10 p-3 rounded-full">
+                                        <MessageCircle className="size-6 text-primary" />
+                                     </div>
+                                     <CardTitle className="font-headline text-2xl">Pádel Mixto</CardTitle>
                                 </div>
-                                <div className="flex flex-col items-center">
-                                    <Medal className="h-5 w-5 mb-1 text-primary" />
-                                    <span className="font-bold">#{user.ranking}</span>
-                                    <span className="text-muted-foreground text-xs">Ranking</span>
-                                </div>
-                            </div>
-                            <div className="pt-4 text-center">
-                                <h4 className="font-semibold text-sm mb-2">Deportes Favoritos</h4>
-                                <div className="flex gap-2 justify-center flex-wrap">
-                                    {user.favoriteSports.map(sport => (
-                                        <Badge key={sport} variant="secondary">{sport}</Badge>
-                                    ))}
-                                </div>
-                            </div>
-                        </CardContent>
-                        <CardFooter>
-                            <Button className="w-full" variant={user.isFriend ? 'secondary' : 'default'}>
-                                {user.isFriend ? (
-                                    <>
-                                    <Star className="mr-2 h-4 w-4" />
-                                    Amigos
-                                    </>
-                                ) : (
-                                    <>
-                                    <UserPlus className="mr-2 h-4 w-4" />
-                                    Añadir Amigo
-                                    </>
-                                )}
-                            </Button>
-                        </CardFooter>
-                    </Card>
-                ))}
-                 {filteredUsers.length === 0 && (
-                    <div className="text-center col-span-full py-12">
-                        <p className="text-muted-foreground">No se encontraron jugadores. ¡Prueba con otro nombre!</p>
+                                <CardDescription className="pt-2">Grupo para organizar partidos de pádel mixtos. ¡Todos los niveles son bienvenidos!</CardDescription>
+                            </CardHeader>
+                            <CardFooter className="mt-auto">
+                                <Button className="w-full">
+                                     Unirse al Grupo <ArrowRight className="ml-2" />
+                                </Button>
+                            </CardFooter>
+                        </Card>
                     </div>
-                )}
+                </div>
+
+                <div>
+                     <h2 className="text-2xl font-headline font-bold mb-4">Jugadores</h2>
+                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        {filteredUsers.map(user => (
+                            <Card key={user.id} className="flex flex-col">
+                                <CardHeader className="items-center text-center">
+                                     <Avatar className="h-24 w-24 mb-4 border-2 border-primary">
+                                        <AvatarImage src={user.avatar} alt={user.fullName} data-ai-hint="person avatar" />
+                                        <AvatarFallback>{user.fullName.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                                    </Avatar>
+                                    <CardTitle className="font-headline text-xl">{user.fullName}</CardTitle>
+                                    <CardDescription>@{user.username}</CardDescription>
+                                </CardHeader>
+                                <CardContent className="flex-grow space-y-4">
+                                    <div className="flex justify-around text-center text-sm">
+                                        <div className="flex flex-col items-center">
+                                            <Gamepad2 className="h-5 w-5 mb-1 text-primary" />
+                                            <span className="font-bold">{user.gamesPlayed}</span>
+                                            <span className="text-muted-foreground text-xs">Partidos</span>
+                                        </div>
+                                        <div className="flex flex-col items-center">
+                                            <Trophy className="h-5 w-5 mb-1 text-primary" />
+                                            <span className="font-bold">{user.wins}</span>
+                                            <span className="text-muted-foreground text-xs">Victorias</span>
+                                        </div>
+                                        <div className="flex flex-col items-center">
+                                            <Medal className="h-5 w-5 mb-1 text-primary" />
+                                            <span className="font-bold">#{user.ranking}</span>
+                                            <span className="text-muted-foreground text-xs">Ranking</span>
+                                        </div>
+                                    </div>
+                                    <div className="pt-4 text-center">
+                                        <h4 className="font-semibold text-sm mb-2">Deportes Favoritos</h4>
+                                        <div className="flex gap-2 justify-center flex-wrap">
+                                            {user.favoriteSports.map(sport => (
+                                                <Badge key={sport} variant="secondary">{sport}</Badge>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </CardContent>
+                                <CardFooter>
+                                    <Button className="w-full" variant={user.isFriend ? 'secondary' : 'default'}>
+                                        {user.isFriend ? (
+                                            <>
+                                            <Star className="mr-2 h-4 w-4" />
+                                            Amigos
+                                            </>
+                                        ) : (
+                                            <>
+                                            <UserPlus className="mr-2 h-4 w-4" />
+                                            Añadir Amigo
+                                            </>
+                                        )}
+                                    </Button>
+                                </CardFooter>
+                            </Card>
+                        ))}
+                         {filteredUsers.length === 0 && (
+                            <div className="text-center col-span-full py-12">
+                                <p className="text-muted-foreground">No se encontraron jugadores. ¡Prueba con otro nombre!</p>
+                            </div>
+                        )}
+                    </div>
+                </div>
             </div>
         </div>
     )
