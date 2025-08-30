@@ -25,7 +25,7 @@ export default function DashboardLayout({
         <SidebarHeader>
           <div className="flex items-center gap-2">
             <Logo className="size-8 text-primary" />
-            <h1 className="text-xl font-headline font-semibold">Bro Ball</h1>
+            <h1 className="text-xl font-headline font-semibold">DomiSport</h1>
           </div>
         </SidebarHeader>
         <SidebarContent>

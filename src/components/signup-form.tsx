@@ -59,7 +59,7 @@ export function SignupForm() {
       <CardHeader className="text-center">
         <div className="flex justify-center items-center gap-2 mb-4">
             <Logo className="size-8 text-primary" />
-            <CardTitle className="font-headline text-3xl">Bro Ball</CardTitle>
+            <CardTitle className="font-headline text-3xl">DomiSport</CardTitle>
         </div>
         <CardDescription>Join the community and start playing today!</CardDescription>
       </CardHeader>

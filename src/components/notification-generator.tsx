@@ -152,7 +152,7 @@ export function NotificationGenerator() {
                     <div className="bg-primary rounded-full p-1">
                         <Bell className="size-4 text-primary-foreground" />
                     </div>
-                    <p className="font-bold text-sm">Bro Ball</p>
+                    <p className="font-bold text-sm">DomiSport</p>
                     <p className="text-xs text-muted-foreground ml-auto">now</p>
                 </div>
                 <Separator />

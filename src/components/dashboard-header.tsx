@@ -33,7 +33,7 @@ const getTitle = (pathname: string): string => {
     if (pathname.startsWith('/dashboard/games/')) {
         return 'Game Details';
     }
-    return titles[pathname] || 'Bro Ball';
+    return titles[pathname] || 'DomiSport';
 }
 
 

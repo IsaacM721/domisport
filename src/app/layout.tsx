@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Bro Ball',
+  title: 'DomiSport',
   description: 'Organize and join local pickup sports games.',
 };
 
