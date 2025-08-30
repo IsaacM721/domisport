@@ -22,12 +22,12 @@ interface UserProfile {
 }
 
 const allUsers: UserProfile[] = [
-    { id: 1, username: 'carlos_r', fullName: 'Carlos Rodriguez', avatar: 'https://placehold.co/80x80.png', gamesPlayed: 124, wins: 88, ranking: 1, favoriteSports: ['Fútbol', 'Baloncesto'], isFriend: true },
-    { id: 2, username: 'ana_g', fullName: 'Ana Gomez', avatar: 'https://placehold.co/80x80.png', gamesPlayed: 98, wins: 65, ranking: 3, favoriteSports: ['Voleibol', 'Yoga'], isFriend: false },
-    { id: 3, username: 'luis_m', fullName: 'Luis Martinez', avatar: 'https://placehold.co/80x80.png', gamesPlayed: 76, wins: 50, ranking: 5, favoriteSports: ['Fútbol', 'Tenis'], isFriend: true },
-    { id: 4, username: 'sofia_v', fullName: 'Sofia Vergara', avatar: 'https://placehold.co/80x80.png', gamesPlayed: 150, wins: 120, ranking: 2, favoriteSports: ['Pádel', 'Running'], isFriend: false },
-    { id: 5, username: 'jorge_s', fullName: 'Jorge Soler', avatar: 'https://placehold.co/80x80.png', gamesPlayed: 55, wins: 30, ranking: 10, favoriteSports: ['Baloncesto', 'Béisbol'], isFriend: true },
-    { id: 6, username: 'laura_f', fullName: 'Laura Fernandez', avatar: 'https://placehold.co/80x80.png', gamesPlayed: 82, wins: 70, ranking: 4, favoriteSports: ['Tenis', 'Voleibol'], isFriend: false },
+    { id: 1, username: 'carlos_r', fullName: 'Carlos Rodriguez', avatar: 'https://images.unsplash.com/photo-1724435811349-32d27f4d5806?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBhdmF0YXJ8ZW58MHx8fHwxNzU2NTgzMDc1fDA&ixlib=rb-4.1.0&q=80&w=1080', gamesPlayed: 124, wins: 88, ranking: 1, favoriteSports: ['Fútbol', 'Baloncesto'], isFriend: true },
+    { id: 2, username: 'ana_g', fullName: 'Ana Gomez', avatar: 'https://images.unsplash.com/photo-1750535135593-3a8e5def331d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBhdmF0YXJ8ZW58MHx8fHwxNzU2NTgzMDc1fDA&ixlib=rb-4.1.0&q=80&w=1080', gamesPlayed: 98, wins: 65, ranking: 3, favoriteSports: ['Voleibol', 'Yoga'], isFriend: false },
+    { id: 3, username: 'luis_m', fullName: 'Luis Martinez', avatar: 'https://images.unsplash.com/photo-1633332755192-727a05c4013d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBhdmF0YXJ8ZW58MHx8fHwxNzU2NTgzMDc1fDA&ixlib=rb-4.1.0&q=80&w=1080', gamesPlayed: 76, wins: 50, ranking: 5, favoriteSports: ['Fútbol', 'Tenis'], isFriend: true },
+    { id: 4, username: 'sofia_v', fullName: 'Sofia Vergara', avatar: 'https://images.unsplash.com/photo-1633332755192-727a05c4013d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBhdmF0YXJ8ZW58MHx8fHwxNzU2NTgzMDc1fDA&ixlib=rb-4.1.0&q=80&w=1080', gamesPlayed: 150, wins: 120, ranking: 2, favoriteSports: ['Pádel', 'Running'], isFriend: false },
+    { id: 5, username: 'jorge_s', fullName: 'Jorge Soler', avatar: 'https://images.unsplash.com/photo-1633332755192-727a05c4013d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBhdmF0YXJ8ZW58MHx8fHwxNzU2NTgzMDc1fDA&ixlib=rb-4.1.0&q=80&w=1080', gamesPlayed: 55, wins: 30, ranking: 10, favoriteSports: ['Baloncesto', 'Béisbol'], isFriend: true },
+    { id: 6, username: 'laura_f', fullName: 'Laura Fernandez', avatar: 'https://images.unsplash.com/photo-1750535135645-005e250ff210?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBhdmF0YXJ8ZW58MHx8fHwxNzU2NTgzMDc1fDA&ixlib=rb-4.1.0&q=80&w=1080', gamesPlayed: 82, wins: 70, ranking: 4, favoriteSports: ['Tenis', 'Voleibol'], isFriend: false },
 ];
 
 
