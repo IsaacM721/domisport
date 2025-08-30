@@ -1,6 +1,6 @@
 
 import type { Game } from '@/components/game-card';
-import { Orbit, Volleyball, Disc, Waves, CircleDot, Rocket, Footprints, Zap, Baseball } from 'lucide-react';
+import { Orbit, Volleyball, Disc, Waves, CircleDot, Rocket, Footprints, Zap, Diamond } from 'lucide-react';
 import { YogaIcon } from '@/components/icons';
 
 export const allGames: Game[] = [
@@ -169,7 +169,7 @@ export const allGames: Game[] = [
     title: "Home Run Derby",
     subtitle: "¡A batear! Práctica de bateo y juego amistoso de béisbol.",
     sport: "Béisbol",
-    icon: <Baseball className="size-4 shrink-0 text-accent" />,
+    icon: <Diamond className="size-4 shrink-0 text-accent" />,
     location: "Estadio Quisqueya",
     level: "Todos",
     players: 9,

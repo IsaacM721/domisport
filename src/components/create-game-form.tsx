@@ -19,20 +19,15 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { getGameTitleSuggestion } from '@/lib/actions';
+import { getGameTitleSuggestion, getEnhancedDescription } from '@/lib/actions';
 import { Sparkles, Loader2 } from 'lucide-react';
-import type { SuggestGameTitleOutput } from '@/ai/flows/suggest-game-title';
 import { useToast } from '@/hooks/use-toast';
-import { Badge } from './ui/badge';
 
 const formSchema = z.object({
   sport: z.string({ required_error: 'Por favor selecciona un deporte.' }),
   location: z.string().min(3, 'La ubicación debe tener al menos 3 caracteres.'),
   level: z.string({ required_error: 'Por favor selecciona un nivel.' }),
   description: z.string().min(10, 'La descripción debe tener al menos 10 caracteres.'),
-  title: z.string().min(5, 'El título debe tener al menos 5 caracteres.').max(45, 'El título debe tener menos de 45 caracteres.'),
-  subtitle: z.string().min(10, 'El subtítulo debe tener al menos 10 caracteres.').max(120, 'El subtítulo debe tener menos de 120 caracteres.'),
-  hashtags: z.array(z.string()).min(1, 'Se requiere al menos un hashtag.'),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -48,18 +43,15 @@ export function CreateGameForm() {
       location: '',
       level: '',
       description: '',
-      title: '',
-      subtitle: '',
-      hashtags: [],
     },
   });
 
   const handleSuggest = async () => {
-    const { sport, location, level, description } = form.getValues();
-    if (!sport || !location || !level || !description) {
+    const { description, sport } = form.getValues();
+    if (!description || !sport) {
       toast({
         title: '¡Un momento!',
-        description: 'Por favor, completa Deporte, Ubicación, Nivel y Descripción para que pueda sugerirte algo increíble.',
+        description: 'Por favor, completa la descripción y el deporte para que pueda ayudarte.',
         variant: 'destructive',
       });
       return;
@@ -67,16 +59,14 @@ export function CreateGameForm() {
 
     setIsSuggesting(true);
     try {
-      const result: SuggestGameTitleOutput = await getGameTitleSuggestion({ sport, location, level, description });
-      form.setValue('title', result.title, { shouldValidate: true });
-      form.setValue('subtitle', result.subtitle, { shouldValidate: true });
-      form.setValue('hashtags', result.hashtags, { shouldValidate: true });
+      const result = await getEnhancedDescription({ sport, description });
+      form.setValue('description', result.enhancedDescription, { shouldValidate: true });
       toast({
-        title: "¡Ahí lo tienes!",
-        description: "Nuevas ideas para tu partido.",
+        title: "¡Listo!",
+        description: "He mejorado la descripción de tu juego.",
       });
     } catch (error) {
-      console.error('Error suggesting game title:', error);
+      console.error('Error suggesting game description:', error);
       toast({
         title: '¡Uy!',
         description: 'Algo salió mal al obtener sugerencias. Por favor, intenta de nuevo.',
@@ -87,13 +77,27 @@ export function CreateGameForm() {
     }
   };
 
-  const onSubmit = (data: FormData) => {
-    console.log(data);
-    toast({
-      title: '¡Juego Creado!',
-      description: 'Tu juego ha sido creado con éxito. ¡A reunir al equipo!',
-    });
-    form.reset();
+  const onSubmit = async (data: FormData) => {
+    try {
+        const titleSuggestion = await getGameTitleSuggestion(data);
+        const finalGameData = {
+            ...data,
+            ...titleSuggestion
+        };
+        console.log(finalGameData);
+        toast({
+          title: '¡Juego Creado!',
+          description: 'Tu juego ha sido creado con éxito. ¡A reunir al equipo!',
+        });
+        form.reset();
+    } catch (error) {
+        console.error('Error creating game:', error);
+        toast({
+            title: '¡Error!',
+            description: 'No se pudo crear el juego. Inténtalo de nuevo.',
+            variant: 'destructive',
+        });
+    }
   };
 
   return (
@@ -173,7 +177,9 @@ export function CreateGameForm() {
                 <FormItem>
                   <FormLabel>Descripción</FormLabel>
                   <FormControl><Textarea placeholder="Cuéntale a los jugadores un poco sobre el juego..." {...field} /></FormControl>
-                  <FormDescription>¿Cuál es la onda? ¿Alguna regla especial?</FormDescription>
+                  <FormDescription>
+                    ¿Cuál es la onda? ¿Alguna regla especial? Usa el botón de Big Bro para mejorar tu descripción.
+                  </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -184,48 +190,9 @@ export function CreateGameForm() {
               ¡Big Bro, Ayúdame!
             </Button>
             
-            <div className="space-y-8 pt-8 border-t">
-                 <FormField
-                    control={form.control}
-                    name="title"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>Título del Juego</FormLabel>
-                        <FormControl><Input placeholder="Un título llamativo para tu juego" {...field} /></FormControl>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                />
-                <FormField
-                    control={form.control}
-                    name="subtitle"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>Subtítulo</FormLabel>
-                        <FormControl><Textarea placeholder="Un subtítulo corto y atractivo" {...field} /></FormControl>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                    />
-                <FormField
-                    control={form.control}
-                    name="hashtags"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>Hashtags</FormLabel>
-                        <FormControl>
-                            <div className="flex flex-wrap gap-2">
-                                {field.value.map((tag, i) => <Badge key={i} variant="secondary">{tag}</Badge>)}
-                            </div>
-                        </FormControl>
-                        <FormDescription>Hashtags sugeridos por IA para que más gente vea tu juego.</FormDescription>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                />
+            <div className="pt-8 border-t">
+                <Button type="submit" className="w-full md:w-auto">Crear Juego</Button>
             </div>
-
-            <Button type="submit" className="w-full md:w-auto">Crear Juego</Button>
           </form>
         </Form>
       </CardContent>
