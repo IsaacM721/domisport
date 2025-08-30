@@ -25,7 +25,10 @@ import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
   sport: z.string({ required_error: 'Por favor selecciona un deporte.' }),
-  location: z.string().min(3, 'La ubicación debe tener al menos 3 caracteres.'),
+  location: z.string().url('Por favor, introduce un enlace válido de Google Maps o Waze.').refine(
+    (url) => /^(https?:\/\/(?:www\.)?(?:google\.com\/maps|goo\.gl\/maps|maps\.app\.goo\.gl|waze\.com\/(?:ul|live-map)))/.test(url),
+    'El enlace debe ser de Google Maps o Waze.'
+  ),
   level: z.string({ required_error: 'Por favor selecciona un nivel.' }),
   description: z.string().min(10, 'La descripción debe tener al menos 10 caracteres.'),
 });
@@ -165,7 +168,7 @@ export function CreateGameForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Ubicación</FormLabel>
-                  <FormControl><Input placeholder="Ej: Parque Mirador, Cancha 2" {...field} /></FormControl>
+                  <FormControl><Input placeholder="Pega aquí el enlace de Google Maps o Waze" {...field} /></FormControl>
                   <FormMessage />
                 </FormItem>
               )}
