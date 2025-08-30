@@ -24,19 +24,17 @@ export function DashboardNav() {
     <SidebarMenu>
       {navItems.map((item) => (
         <SidebarMenuItem key={item.href}>
-          <Link href={item.href} legacyBehavior passHref>
-            <SidebarMenuButton
-              asChild
-              isActive={pathname.startsWith(item.href) && (item.href !== '/dashboard' || pathname === '/dashboard')}
-              className="w-full"
-              tooltip={item.label}
-            >
-              <Link href={item.href}>
-                <item.icon className="size-4" />
-                <span>{item.label}</span>
-              </Link>
-            </SidebarMenuButton>
-          </Link>
+          <SidebarMenuButton
+            asChild
+            isActive={pathname.startsWith(item.href) && (item.href !== '/dashboard' || pathname === '/dashboard')}
+            className="w-full"
+            tooltip={item.label}
+          >
+            <Link href={item.href}>
+              <item.icon className="size-4" />
+              <span>{item.label}</span>
+            </Link>
+          </SidebarMenuButton>
         </SidebarMenuItem>
       ))}
     </SidebarMenu>
