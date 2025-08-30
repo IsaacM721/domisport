@@ -1,15 +1,20 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo }from 'react';
 import { GameCard } from '@/components/game-card';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Card, CardContent } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 import { allGames } from '@/lib/game-data';
 
-const FilterContent = ({ options, value, onValueChange }: { options: {value: string, label: string}[], value: string, onValueChange: (value: string) => void }) => (
-    <ToggleGroup type="single" value={value} onValueChange={onValueChange} className="justify-start flex-wrap">
+const FilterContent = ({ options, value, onValueChange }: { options: {value: string, label: string}[], value: string[], onValueChange: (value: string[]) => void }) => (
+    <ToggleGroup type="multiple" value={value} onValueChange={onValueChange} className="justify-start flex-wrap">
         {options.map(opt => (
             <ToggleGroupItem key={opt.value} value={opt.value} size="sm" variant="outline" className="text-xs h-8">
                 {opt.label}
@@ -19,77 +24,85 @@ const FilterContent = ({ options, value, onValueChange }: { options: {value: str
 );
 
 export default function GamesPage() {
-  const [sportFilter, setSportFilter] = useState('all');
-  const [genderFilter, setGenderFilter] = useState('all');
-  const [levelFilter, setLevelFilter] = useState('all');
-  const [costFilter, setCostFilter] = useState('all');
-  
-  const sports = useMemo(() => ['all', ...Array.from(new Set(allGames.map(g => g.sport)))], []);
+  const [sportFilters, setSportFilters] = useState<string[]>([]);
+  const [genderFilters, setGenderFilters] = useState<string[]>([]);
+  const [levelFilters, setLevelFilters] = useState<string[]>([]);
+  const [costFilters, setCostFilters] = useState<string[]>([]);
+
+  const sports = useMemo(() => [...Array.from(new Set(allGames.map(g => g.sport)))], []);
 
   const filteredGames = useMemo(() => {
     return allGames.filter(game => {
-      const sportMatch = sportFilter === 'all' || game.sport === sportFilter;
-      const genderMatch = genderFilter === 'all' || game.gender === genderFilter;
-      const levelMatch = levelFilter === 'all' || game.level === levelFilter;
-      const costMatch = costFilter === 'all' || (costFilter === 'free' && game.cost.toLowerCase() === 'gratis') || (costFilter === 'paid' && game.cost.toLowerCase() !== 'gratis');
-      return sportMatch && genderMatch && levelMatch && costMatch;
+      const sportMatch = sportFilters.length === 0 || sportFilters.includes(game.sport);
+      const genderMatch = genderFilters.length === 0 || genderFilters.includes(game.gender);
+      const levelMatch = levelFilters.length === 0 || levelFilters.includes(game.level);
+      const costMatch = costFilters.length === 0 || 
+                        (costFilters.includes('free') && game.cost.toLowerCase() === 'gratis') ||
+                        (costFilters.includes('paid') && game.cost.toLowerCase() !== 'gratis');
+      
+      const noCostFilter = !costFilters.includes('free') && !costFilters.includes('paid');
+
+      return sportMatch && genderMatch && levelMatch && (costMatch || noCostFilter);
     });
-  }, [sportFilter, genderFilter, levelFilter, costFilter]);
+  }, [sportFilters, genderFilters, levelFilters, costFilters]);
   
   return (
     <div className="animate-in fade-in-50 duration-500 space-y-6">
         <Card>
             <CardContent className="p-4 md:p-6">
-                <Tabs defaultValue="sport" className="w-full">
-                    <TabsList className="grid w-full grid-cols-4">
-                        <TabsTrigger value="sport">Deporte</TabsTrigger>
-                        <TabsTrigger value="gender">Género</TabsTrigger>
-                        <TabsTrigger value="level">Nivel</TabsTrigger>
-                        <TabsTrigger value="cost">Costo</TabsTrigger>
-                    </TabsList>
-                    <TabsContent value="sport" className="pt-4">
-                        <FilterContent 
-                            options={sports.map(s => ({ value: s, label: s === 'all' ? 'Todos' : s }))}
-                            value={sportFilter}
-                            onValueChange={(value) => value && setSportFilter(value)}
+                <Accordion type="single" collapsible className="w-full">
+                  <AccordionItem value="sport">
+                    <AccordionTrigger>Deporte</AccordionTrigger>
+                    <AccordionContent>
+                       <FilterContent 
+                            options={sports.map(s => ({ value: s, label: s }))}
+                            value={sportFilters}
+                            onValueChange={setSportFilters}
                         />
-                    </TabsContent>
-                    <TabsContent value="gender" className="pt-4">
-                        <FilterContent 
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="gender">
+                    <AccordionTrigger>Género</AccordionTrigger>
+                    <AccordionContent>
+                      <FilterContent 
                             options={[
-                                { value: 'all', label: 'Todos' },
                                 { value: 'Masculino', label: 'Masculino' },
                                 { value: 'Femenino', label: 'Femenino' },
                                 { value: 'Mixto', label: 'Mixto' },
                             ]}
-                            value={genderFilter}
-                            onValueChange={(value) => value && setGenderFilter(value)}
+                            value={genderFilters}
+                            onValueChange={setGenderFilters}
                         />
-                    </TabsContent>
-                    <TabsContent value="level" className="pt-4">
-                        <FilterContent 
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="level">
+                    <AccordionTrigger>Nivel</AccordionTrigger>
+                    <AccordionContent>
+                       <FilterContent 
                             options={[
-                                { value: 'all', label: 'Todos' },
                                 { value: 'Principiante', label: 'Principiante' },
                                 { value: 'Intermedio', label: 'Intermedio' },
                                 { value: 'Avanzado', label: 'Avanzado' },
                             ]}
-                            value={levelFilter}
-                            onValueChange={(value) => value && setLevelFilter(value)}
+                            value={levelFilters}
+                            onValueChange={setLevelFilters}
                         />
-                    </TabsContent>
-                    <TabsContent value="cost" className="pt-4">
-                         <FilterContent 
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="cost">
+                    <AccordionTrigger>Costo</AccordionTrigger>
+                    <AccordionContent>
+                        <FilterContent 
                             options={[
-                                { value: 'all', label: 'Todos' },
                                 { value: 'free', label: 'Gratis' },
                                 { value: 'paid', label: 'Pagado' },
                             ]}
-                            value={costFilter}
-                            onValueChange={(value) => value && setCostFilter(value)}
+                            value={costFilters}
+                            onValueChange={setCostFilters}
                         />
-                    </TabsContent>
-                </Tabs>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
             </CardContent>
         </Card>
       
