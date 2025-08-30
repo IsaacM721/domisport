@@ -19,6 +19,7 @@ const titles: Record<string, string> = {
   '/dashboard/games': 'Find a Game',
   '/dashboard/friends': 'Amigos',
   '/dashboard/notifications': 'Notification Center',
+  '/dashboard/profile': 'Mi Perfil'
 };
 
 const provinces = [

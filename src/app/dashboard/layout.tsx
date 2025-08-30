@@ -33,7 +33,7 @@ export default function DashboardLayout({
         </SidebarContent>
         <SidebarFooter>
           <div className="flex items-center justify-between w-full">
-            <div className="flex items-center gap-3">
+            <Link href="/dashboard/profile" className="flex items-center gap-3">
               <Avatar className="size-8">
                 <AvatarImage src="https://placehold.co/40x40.png" alt="User" data-ai-hint="profile avatar" />
                 <AvatarFallback>BB</AvatarFallback>
@@ -42,7 +42,7 @@ export default function DashboardLayout({
                 <span className="text-sm font-medium text-sidebar-foreground">Big Bro</span>
                 <span className="text-xs text-sidebar-foreground/70">Online</span>
               </div>
-            </div>
+            </Link>
             <Button variant="ghost" size="icon" className="text-sidebar-foreground/70" asChild>
                 <Link href="/login">
                     <LogOut className="size-4" />
