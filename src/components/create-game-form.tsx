@@ -30,6 +30,8 @@ const formSchema = z.object({
     'El enlace debe ser de Google Maps o Waze.'
   ),
   level: z.string({ required_error: 'Por favor selecciona un nivel.' }),
+  maxPlayers: z.coerce.number().min(2, 'Se necesitan al menos 2 jugadores.'),
+  gender: z.string({ required_error: 'Por favor selecciona un género.' }),
   description: z.string().min(10, 'La descripción debe tener al menos 10 caracteres.'),
 });
 
@@ -45,6 +47,8 @@ export function CreateGameForm() {
       sport: '',
       location: '',
       level: '',
+      maxPlayers: 10,
+      gender: '',
       description: '',
     },
   });
@@ -162,6 +166,39 @@ export function CreateGameForm() {
                 )}
               />
             </div>
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <FormField
+                    control={form.control}
+                    name="maxPlayers"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Máximo de Jugadores</FormLabel>
+                        <FormControl><Input type="number" placeholder="10" {...field} /></FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="gender"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Género</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                            <SelectTrigger><SelectValue placeholder="Selecciona un género" /></SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                            <SelectItem value="Mixto">Mixto</SelectItem>
+                            <SelectItem value="Masculino">Masculino</SelectItem>
+                            <SelectItem value="Femenino">Femenino</SelectItem>
+                            </SelectContent>
+                        </Select>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                />
+            </div>
             <FormField
               control={form.control}
               name="location"
@@ -179,7 +216,7 @@ export function CreateGameForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Descripción</FormLabel>
-                  <FormControl><Textarea placeholder="Cuéntale a los jugadores un poco sobre el juego..." {...field} /></FormControl>
+                  <FormControl><Textarea placeholder="Define las reglas del juego, el formato (ej. 5vs5), y cualquier otro detalle importante." {...field} /></FormControl>
                   <FormDescription>
                     ¿Cuál es la onda? ¿Alguna regla especial? Usa el botón de Big Bro para mejorar tu descripción.
                   </FormDescription>
