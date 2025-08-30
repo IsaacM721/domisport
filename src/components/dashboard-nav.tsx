@@ -7,13 +7,13 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { LayoutDashboard, Gamepad2, Users, MessageSquare, Bell } from 'lucide-react';
+import { LayoutDashboard, Gamepad2, Users, Bell, Search } from 'lucide-react';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/dashboard/create-game', label: 'Create Game', icon: Gamepad2 },
-  { href: '/dashboard/games', label: 'Find Games', icon: Users },
-  { href: '/dashboard/chat', label: 'Team Chat', icon: MessageSquare },
+  { href: '/dashboard/games', label: 'Find Games', icon: Search },
+  { href: '/dashboard/friends', label: 'Amigos', icon: Users },
   { href: '/dashboard/notifications', label: 'Notifications', icon: Bell },
 ];
 

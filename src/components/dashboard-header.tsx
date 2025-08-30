@@ -17,7 +17,7 @@ const titles: Record<string, string> = {
   '/dashboard': 'Dashboard',
   '/dashboard/create-game': 'Create a New Game',
   '/dashboard/games': 'Find a Game',
-  '/dashboard/chat': 'Team Chat',
+  '/dashboard/friends': 'Amigos',
   '/dashboard/notifications': 'Notification Center',
 };
 
