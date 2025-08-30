@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -118,10 +119,13 @@ export function CreateGameForm() {
                       <SelectContent>
                         <SelectItem value="Fútbol">Fútbol</SelectItem>
                         <SelectItem value="Voleibol">Voleibol</SelectItem>
-                        <SelectItem value="Ultimate Frisbee">Ultimate Frisbee</SelectItem>
                         <SelectItem value="Baloncesto">Baloncesto</SelectItem>
                         <SelectItem value="Tenis">Tenis</SelectItem>
                         <SelectItem value="Pádel">Pádel</SelectItem>
+                        <SelectItem value="Running">Running</SelectItem>
+                        <SelectItem value="Yoga">Yoga</SelectItem>
+                        <SelectItem value="Ultimate Frisbee">Ultimate Frisbee</SelectItem>
+                        <SelectItem value="Flag Football">Flag Football</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />

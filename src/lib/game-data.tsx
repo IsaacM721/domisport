@@ -1,6 +1,7 @@
 
 import type { Game } from '@/components/game-card';
 import { Orbit, Volleyball, Disc, Waves, CircleDot, Rocket, Footprints, Zap } from 'lucide-react';
+import { YogaIcon } from '@/components/icons';
 
 export const allGames: Game[] = [
   {
@@ -146,5 +147,21 @@ export const allGames: Game[] = [
     host: "David J.",
     cost: "RD$150",
     gender: "Masculino"
-    }
+  },
+  {
+    id: 10,
+    title: "Yoga al Amanecer",
+    subtitle: "Comienza tu día con energía y paz. Sesión de Vinyasa Flow.",
+    sport: "Yoga",
+    icon: <YogaIcon className="size-4 shrink-0 text-accent" />,
+    location: "Parque Iberoamérica",
+    level: "Todos",
+    players: 10,
+    maxPlayers: 20,
+    image: "https://placehold.co/400x200.png",
+    dataAiHint: "yoga class park",
+    host: "Elena M.",
+    cost: "RD$350",
+    gender: "Mixto"
+  }
 ];
