@@ -1,66 +1,119 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import Link from 'next/link';
-import { ArrowRight, Gamepad2, Users, MessageSquare } from "lucide-react";
+
+'use client';
+
+import { useState, useMemo }from 'react';
+import { GameCard } from '@/components/game-card';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { Card, CardContent } from '@/components/ui/card';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+import { allGames } from '@/lib/game-data';
+
+const FilterContent = ({ options, value, onValueChange }: { options: {value: string, label: string}[], value: string[], onValueChange: (value: string[]) => void }) => (
+    <ToggleGroup type="multiple" value={value} onValueChange={onValueChange} variant="outline" className="justify-start flex-wrap">
+        {options.map(opt => (
+            <ToggleGroupItem key={opt.value} value={opt.value} size="sm" variant="outline" className="text-xs h-8">
+                {opt.label}
+            </ToggleGroupItem>
+        ))}
+    </ToggleGroup>
+);
 
 export default function DashboardPage() {
-  return (
-    <div className="flex flex-col gap-8 animate-in fade-in-50 duration-500">
-      <div className="text-left">
-        <h1 className="text-4xl font-headline font-bold text-primary">Let's kick things off!</h1>
-        <p className="mt-2 text-lg text-muted-foreground">Welcome to your friendly neighborhood sports hub. Ready to play?</p>
-      </div>
+  const [sportFilters, setSportFilters] = useState<string[]>([]);
+  const [genderFilters, setGenderFilters] = useState<string[]>([]);
+  const [levelFilters, setLevelFilters] = useState<string[]>([]);
+  const [costFilters, setCostFilters] = useState<string[]>([]);
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <Card className="flex flex-col transform hover:-translate-y-1 transition-transform duration-200 ease-in-out">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <div className="bg-primary/10 p-3 rounded-full">
-                <Gamepad2 className="size-6 text-primary" />
-              </div>
-              <CardTitle className="font-headline text-2xl">Create a Game</CardTitle>
-            </div>
-            <CardDescription className="pt-2">Ready to be the host? Set up a new game and rally the team!</CardDescription>
-          </CardHeader>
-          <CardFooter className="mt-auto">
-            <Button asChild className="w-full">
-              <Link href="/dashboard/create-game">Start a Game <ArrowRight className="ml-2" /></Link>
-            </Button>
-          </CardFooter>
+  const sports = useMemo(() => [...Array.from(new Set(allGames.map(g => g.sport)))], []);
+
+  const filteredGames = useMemo(() => {
+    return allGames.filter(game => {
+      const sportMatch = sportFilters.length === 0 || sportFilters.includes(game.sport);
+      const genderMatch = genderFilters.length === 0 || genderFilters.includes(game.gender);
+      const levelMatch = levelFilters.length === 0 || levelFilters.includes(game.level);
+      const costMatch = costFilters.length === 0 || 
+                        (costFilters.includes('free') && game.cost.toLowerCase() === 'gratis') ||
+                        (costFilters.includes('paid') && game.cost.toLowerCase() !== 'gratis');
+      
+      return sportMatch && genderMatch && levelMatch && costMatch;
+    });
+  }, [sportFilters, genderFilters, levelFilters, costFilters]);
+  
+  return (
+    <div className="animate-in fade-in-50 duration-500 space-y-6">
+        <Card>
+            <CardContent className="p-4 md:p-6">
+                <Accordion type="single" collapsible className="w-full">
+                  <AccordionItem value="sport">
+                    <AccordionTrigger>Deporte</AccordionTrigger>
+                    <AccordionContent>
+                       <FilterContent 
+                            options={sports.map(s => ({ value: s, label: s }))}
+                            value={sportFilters}
+                            onValueChange={setSportFilters}
+                        />
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="gender">
+                    <AccordionTrigger>Género</AccordionTrigger>
+                    <AccordionContent>
+                      <FilterContent 
+                            options={[
+                                { value: 'Masculino', label: 'Masculino' },
+                                { value: 'Femenino', label: 'Femenino' },
+                                { value: 'Mixto', label: 'Mixto' },
+                            ]}
+                            value={genderFilters}
+                            onValueChange={setGenderFilters}
+                        />
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="level">
+                    <AccordionTrigger>Nivel</AccordionTrigger>
+                    <AccordionContent>
+                       <FilterContent 
+                            options={[
+                                { value: 'Principiante', label: 'Principiante' },
+                                { value: 'Intermedio', label: 'Intermedio' },
+                                { value: 'Avanzado', label: 'Avanzado' },
+                            ]}
+                            value={levelFilters}
+                            onValueChange={setLevelFilters}
+                        />
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="cost">
+                    <AccordionTrigger>Costo</AccordionTrigger>
+                    <AccordionContent>
+                        <FilterContent 
+                            options={[
+                                { value: 'free', label: 'Gratis' },
+                                { value: 'paid', label: 'Pagado' },
+                            ]}
+                            value={costFilters}
+                            onValueChange={setCostFilters}
+                        />
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+            </CardContent>
         </Card>
-        <Card className="flex flex-col transform hover:-translate-y-1 transition-transform duration-200 ease-in-out">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <div className="bg-primary/10 p-3 rounded-full">
-                <Users className="size-6 text-primary" />
-              </div>
-              <CardTitle className="font-headline text-2xl">Find a Game</CardTitle>
-            </div>
-            <CardDescription className="pt-2">Looking for some action? Browse games happening near you.</CardDescription>
-          </CardHeader>
-          <CardFooter className="mt-auto">
-            <Button asChild className="w-full">
-              <Link href="/dashboard/games">Join the Fun <ArrowRight className="ml-2" /></Link>
-            </Button>
-          </CardFooter>
-        </Card>
-        <Card className="flex flex-col transform hover:-translate-y-1 transition-transform duration-200 ease-in-out">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <div className="bg-primary/10 p-3 rounded-full">
-                <MessageSquare className="size-6 text-primary" />
-              </div>
-              <CardTitle className="font-headline text-2xl">Team Chat</CardTitle>
-            </div>
-            <CardDescription className="pt-2">Coordinate with your team and get hyped for the match.</CardDescription>
-          </CardHeader>
-          <CardFooter className="mt-auto">
-            <Button asChild className="w-full">
-              <Link href="/dashboard/chat">Open Chat <ArrowRight className="ml-2" /></Link>
-            </Button>
-          </CardFooter>
-        </Card>
+      
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredGames.map((game) => (
+          <GameCard key={game.id} game={game} />
+        ))}
       </div>
+       {filteredGames.length === 0 && (
+        <div className="text-center col-span-full py-12">
+            <p className="text-muted-foreground">No se encontraron juegos con esos filtros. ¡Intenta con otros!</p>
+        </div>
+      )}
     </div>
   );
 }

@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 const titles: Record<string, string> = {
-  '/dashboard': 'Dashboard',
+  '/dashboard': 'Find a Game',
   '/dashboard/create-game': 'Create a New Game',
   '/dashboard/games': 'Find a Game',
   '/dashboard/friends': 'Amigos',
@@ -46,7 +46,7 @@ export function DashboardHeader() {
   return (
     <header className="flex h-16 shrink-0 items-center justify-between border-b bg-background/50 px-6 backdrop-blur-sm sticky top-0 z-30 sm:justify-start sm:gap-4">
       <SidebarTrigger className="md:hidden" />
-       {pathname === '/dashboard/games' ? (
+       {pathname === '/dashboard' ? (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="flex items-center gap-2 -ml-2">
