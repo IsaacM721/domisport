@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useForm } from 'react-hook-form';
@@ -20,12 +21,13 @@ import { Logo } from './icons';
 import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters.'),
-  email: z.string().email('Please enter a valid email address.'),
-  password: z.string().min(8, 'Password must be at least 8 characters.'),
+  name: z.string().min(2, 'El nombre debe tener al menos 2 caracteres.'),
+  username: z.string().min(3, 'El nombre de usuario debe tener al menos 3 caracteres.').regex(/^[a-z0-9_]+$/, 'Solo se permiten letras minúsculas, números y guiones bajos.'),
+  email: z.string().email('Por favor, introduce una dirección de correo electrónico válida.'),
+  password: z.string().min(8, 'La contraseña debe tener al menos 8 caracteres.'),
   confirmPassword: z.string(),
 }).refine(data => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
+  message: "Las contraseñas no coinciden",
   path: ['confirmPassword'],
 });
 
@@ -39,6 +41,7 @@ export function SignupForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
+      username: '',
       email: '',
       password: '',
       confirmPassword: '',
@@ -48,8 +51,8 @@ export function SignupForm() {
   const onSubmit = (data: FormData) => {
     console.log(data);
     toast({
-      title: 'Account Created!',
-      description: "Welcome to the team! You're all set.",
+      title: '¡Cuenta Creada!',
+      description: "¡Bienvenido al equipo! Ya estás listo.",
     });
     router.push('/dashboard');
   };
@@ -61,7 +64,7 @@ export function SignupForm() {
             <Logo className="size-8 text-primary" />
             <CardTitle className="font-headline text-3xl">DomiSport</CardTitle>
         </div>
-        <CardDescription>Join the community and start playing today!</CardDescription>
+        <CardDescription>¡Únete a la comunidad y empieza a jugar hoy mismo!</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -71,10 +74,26 @@ export function SignupForm() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name</FormLabel>
+                  <FormLabel>Nombre Completo</FormLabel>
                   <FormControl>
-                    <Input placeholder="John Doe" {...field} />
+                    <Input placeholder="Juan Pérez" {...field} />
                   </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="username"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Nombre de Usuario</FormLabel>
+                  <FormControl>
+                    <Input placeholder="juan_perez" {...field} />
+                  </FormControl>
+                   <FormDescription>
+                    Este será tu nombre público en la aplicación.
+                  </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -86,7 +105,7 @@ export function SignupForm() {
                 <FormItem>
                   <FormLabel>Email</FormLabel>
                   <FormControl>
-                    <Input placeholder="you@example.com" {...field} />
+                    <Input placeholder="tu@email.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -97,7 +116,7 @@ export function SignupForm() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>Contraseña</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="••••••••" {...field} />
                   </FormControl>
@@ -110,7 +129,7 @@ export function SignupForm() {
               name="confirmPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Confirm Password</FormLabel>
+                  <FormLabel>Confirmar Contraseña</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="••••••••" {...field} />
                   </FormControl>
@@ -118,15 +137,15 @@ export function SignupForm() {
                 </FormItem>
               )}
             />
-            <Button type="submit" className="w-full">Create Account</Button>
+            <Button type="submit" className="w-full">Crear Cuenta</Button>
           </form>
         </Form>
       </CardContent>
       <CardFooter className="flex-col gap-4">
         <p className="text-sm text-muted-foreground">
-          Already have an account?{' '}
+          ¿Ya tienes una cuenta?{' '}
           <Link href="/login" className="text-primary hover:underline">
-            Sign in
+            Inicia sesión
           </Link>
         </p>
       </CardFooter>
