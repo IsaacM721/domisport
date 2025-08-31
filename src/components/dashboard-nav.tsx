@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -7,10 +8,10 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { LayoutDashboard, Gamepad2, Users, Bell, User, PlusCircle } from 'lucide-react';
+import { LayoutDashboard, PlusCircle, Users, Bell, User } from 'lucide-react';
 
 const navItems = [
-  { href: '/dashboard', label: 'Find Games', icon: LayoutDashboard },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/dashboard/create-game', label: 'Create Game', icon: PlusCircle },
   { href: '/dashboard/friends', label: 'Amigos', icon: Users },
   { href: '/dashboard/profile', label: 'Mi Perfil', icon: User },

@@ -1,3 +1,4 @@
+
 import {
   SidebarProvider,
   Sidebar,
@@ -13,6 +14,8 @@ import { DashboardHeader } from '@/components/dashboard-header';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { LogOut } from 'lucide-react';
+import { GameFilters } from '@/components/game-filters';
+import { Separator } from '@/components/ui/separator';
 
 export default function DashboardLayout({
   children,
@@ -29,7 +32,11 @@ export default function DashboardLayout({
           </div>
         </SidebarHeader>
         <SidebarContent>
-          <DashboardNav />
+          <div className="p-2">
+            <DashboardNav />
+          </div>
+          <Separator />
+          <GameFilters />
         </SidebarContent>
         <SidebarFooter>
           <div className="flex items-center justify-between w-full">
