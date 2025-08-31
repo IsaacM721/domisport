@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Users, MapPin, Trophy, UserCircle, DollarSign, Calendar, Info, MessageSquare } from 'lucide-react';
+import Link from 'next/link';
 
 function GameNotFound() {
     return (
@@ -140,8 +141,10 @@ export default function GameDetailsPage() {
                                 <span className="text-muted-foreground">Cupos disponibles:</span>
                                 <span className="font-bold text-lg">{spotsLeft}</span>
                             </div>
-                            <Button className="w-full" size="lg" disabled={spotsLeft <= 0}>
-                                {spotsLeft > 0 ? `Unirse Ahora (${game.cost})` : 'Juego Lleno'}
+                            <Button className="w-full" size="lg" disabled={spotsLeft <= 0} asChild>
+                                <Link href="/login">
+                                    {spotsLeft > 0 ? `Unirse Ahora (${game.cost})` : 'Juego Lleno'}
+                                </Link>
                             </Button>
                         </CardContent>
                     </Card>

@@ -35,15 +35,17 @@ export function GameCard({ game }: GameCardProps) {
   return (
     <Card className="flex flex-col overflow-hidden transform hover:-translate-y-1 transition-transform duration-200 ease-in-out">
       <CardHeader className="p-0 relative">
-        <Image
-          src={game.image}
-          alt={game.title}
-          width={400}
-          height={200}
-          className="w-full h-40 object-cover"
-          data-ai-hint={game.dataAiHint}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+        <Link href={`/dashboard/games/${game.id}`}>
+          <Image
+            src={game.image}
+            alt={game.title}
+            width={400}
+            height={200}
+            className="w-full h-40 object-cover"
+            data-ai-hint={game.dataAiHint}
+          />
+           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+        </Link>
         <div className="absolute bottom-0 p-4">
           <CardTitle className="font-headline text-2xl text-white">{game.title}</CardTitle>
           <CardDescription className="text-gray-200">{game.subtitle}</CardDescription>
@@ -51,7 +53,7 @@ export function GameCard({ game }: GameCardProps) {
         <Badge className="absolute top-2 right-2" variant={game.cost.toLowerCase() === 'gratis' ? 'secondary' : 'default'}>{game.cost}</Badge>
       </CardHeader>
       <CardContent className="p-4 flex-grow">
-        <div className="flex flex-col gap-3">
+         <Link href={`/dashboard/games/${game.id}`} className="flex flex-col gap-3">
            <div className="flex items-center gap-2 text-sm text-muted-foreground">
             {game.icon}
             <span className="font-semibold">{game.sport}</span>
@@ -80,12 +82,12 @@ export function GameCard({ game }: GameCardProps) {
             <Users className="size-4 shrink-0" />
             <span>{game.players} / {game.maxPlayers} jugadores</span>
           </div>
-        </div>
+        </Link>
       </CardContent>
       <CardFooter className="p-4 pt-0">
         <Button className="w-full" asChild>
-          <Link href={`/dashboard/games/${game.id}`}>
-            {spotsLeft > 0 ? `Ver Detalles (${spotsLeft} cupos)` : 'Juego Lleno'}
+          <Link href={`/login`}>
+            {spotsLeft > 0 ? `Unirse (${spotsLeft} cupos)` : 'Juego Lleno'}
           </Link>
         </Button>
       </CardFooter>
