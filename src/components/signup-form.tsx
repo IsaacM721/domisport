@@ -21,7 +21,6 @@ import { Logo } from './icons';
 import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
-  name: z.string().min(2, 'El nombre debe tener al menos 2 caracteres.'),
   username: z.string().min(3, 'El nombre de usuario debe tener al menos 3 caracteres.').regex(/^[a-z0-9_]+$/, 'Solo se permiten letras minúsculas, números y guiones bajos.'),
   email: z.string().email('Por favor, introduce una dirección de correo electrónico válida.'),
   password: z.string().min(8, 'La contraseña debe tener al menos 8 caracteres.'),
@@ -40,7 +39,6 @@ export function SignupForm() {
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: '',
       username: '',
       email: '',
       password: '',
@@ -69,19 +67,6 @@ export function SignupForm() {
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <FormField
-              control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Nombre Completo</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Juan Pérez" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
             <FormField
               control={form.control}
               name="username"
