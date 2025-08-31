@@ -9,7 +9,7 @@ import { allGames } from '@/lib/game-data';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Camera, User, BarChart, Trophy, Shield } from 'lucide-react';
+import { Camera, User, BarChart, Trophy, Shield, CreditCard } from 'lucide-react';
 
 // Get a subset of games the user has joined
 const joinedGames: Game[] = allGames.slice(0, 2);
@@ -74,6 +74,36 @@ export default function ProfilePage() {
                         <span className="text-muted-foreground flex items-center gap-2"><Shield className="size-4" /> Reputación</span>
                         <span className="font-bold text-green-500">Excelente</span>
                     </div>
+                </CardContent>
+            </Card>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2 font-headline">
+                        <CreditCard className="size-5 text-primary" />
+                        Método de Pago
+                    </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                     <div>
+                        <Label htmlFor="card-name">Nombre en la Tarjeta</Label>
+                        <Input id="card-name" placeholder="Juan Pérez" />
+                    </div>
+                    <div>
+                        <Label htmlFor="card-number">Número de Tarjeta</Label>
+                        <Input id="card-number" placeholder="**** **** **** 1234" />
+                    </div>
+                    <div className="flex gap-4">
+                        <div className="w-1/2">
+                            <Label htmlFor="expiry">Expira (MM/AA)</Label>
+                            <Input id="expiry" placeholder="12/28" />
+                        </div>
+                        <div className="w-1/2">
+                            <Label htmlFor="cvc">CVC</Label>
+                            <Input id="cvc" placeholder="123" />
+                        </div>
+                    </div>
+                    <Button className="w-full">Guardar Tarjeta</Button>
                 </CardContent>
             </Card>
 
