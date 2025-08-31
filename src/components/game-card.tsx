@@ -86,7 +86,7 @@ export function GameCard({ game }: GameCardProps) {
       </CardContent>
       <CardFooter className="p-4 pt-0">
         <Button className="w-full" asChild>
-          <Link href={`/login`}>
+          <Link href={`/dashboard/games/${game.id}`}>
             {spotsLeft > 0 ? `Unirse (${spotsLeft} cupos)` : 'Juego Lleno'}
           </Link>
         </Button>
