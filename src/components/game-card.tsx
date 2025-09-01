@@ -8,13 +8,16 @@ import { Badge } from '@/components/ui/badge';
 import { Users, MapPin, Trophy, UserCircle, Calendar } from 'lucide-react';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { Timestamp } from 'firebase/firestore';
+import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 export interface Game {
   id: string; // Firestore IDs are strings
   title: string;
   subtitle: string;
   sport: string;
-  icon?: ReactNode; // Keep for now, but phase out as it's not in Firestore
+  icon?: ReactNode;
   location: string;
   level: string;
   players: number;
@@ -24,6 +27,7 @@ export interface Game {
   host: string;
   cost: string;
   gender: 'Masculino' | 'Femenino' | 'Mixto';
+  gameDateTime: Timestamp;
 }
 
 interface GameCardProps {
@@ -32,6 +36,8 @@ interface GameCardProps {
 
 export function GameCard({ game }: GameCardProps) {
   const spotsLeft = game.maxPlayers - game.players;
+  const gameDate = game.gameDateTime.toDate();
+
   return (
     <Card className="flex flex-col overflow-hidden transform hover:-translate-y-1 transition-transform duration-200 ease-in-out">
       <CardHeader className="p-0 relative">
@@ -72,7 +78,7 @@ export function GameCard({ game }: GameCardProps) {
           </div>
            <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Calendar className="size-4 shrink-0 text-accent" />
-            <span>Mañana, 7:00 PM</span>
+            <span>{format(gameDate, "EEE dd MMM '·' hh:mm a", { locale: es })}</span>
           </div>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Users className="size-4 shrink-0" />
@@ -90,4 +96,3 @@ export function GameCard({ game }: GameCardProps) {
     </Card>
   );
 }
-

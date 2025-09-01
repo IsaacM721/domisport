@@ -20,11 +20,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { getGameTitleSuggestion, getEnhancedDescription } from '@/lib/actions';
-import { Sparkles, Loader2 } from 'lucide-react';
+import { Sparkles, Loader2, Calendar as CalendarIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { db } from '@/lib/firebase';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, addDoc, Timestamp } from 'firebase/firestore';
 import { useAuth } from '@/hooks/use-auth';
+import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
+import { Calendar } from './ui/calendar';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
 
 const formSchema = z.object({
   sport: z.string({ required_error: 'Por favor selecciona un deporte.' }),
@@ -33,6 +37,7 @@ const formSchema = z.object({
     'El enlace debe ser de Google Maps o Waze.'
   ),
   level: z.string({ required_error: 'Por favor selecciona un nivel.' }),
+  gameDateTime: z.date({ required_error: 'Por favor selecciona una fecha y hora.' }),
   maxPlayers: z.coerce.number().min(2, 'Se necesitan al menos 2 jugadores.'),
   gender: z.string({ required_error: 'Por favor selecciona un género.' }),
   description: z.string().min(10, 'La descripción debe tener al menos 10 caracteres.'),
@@ -103,15 +108,20 @@ export function CreateGameForm() {
 
     setIsSubmitting(true);
     try {
-        const titleSuggestion = await getGameTitleSuggestion(data);
+        const titleSuggestion = await getGameTitleSuggestion({
+          ...data,
+          description: data.description,
+        });
+
         const finalGameData = {
             ...data,
             ...titleSuggestion,
+            gameDateTime: Timestamp.fromDate(data.gameDateTime),
             host: user.displayName || 'Anónimo',
             hostId: user.uid,
             players: [user.uid], // The host is the first player
             playerCount: 1,
-            createdAt: serverTimestamp(),
+            createdAt: Timestamp.now(),
             image: 'https://placehold.co/400x200.png',
             dataAiHint: data.sport.toLowerCase(),
         };
@@ -227,6 +237,59 @@ export function CreateGameForm() {
                     )}
                 />
             </div>
+             <FormField
+              control={form.control}
+              name="gameDateTime"
+              render={({ field }) => (
+                <FormItem className="flex flex-col">
+                  <FormLabel>Fecha y Hora del Juego</FormLabel>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <FormControl>
+                        <Button
+                          variant={"outline"}
+                          className={cn(
+                            "w-full pl-3 text-left font-normal",
+                            !field.value && "text-muted-foreground"
+                          )}
+                        >
+                          {field.value ? (
+                            format(field.value, "PPP 'a las' hh:mm a")
+                          ) : (
+                            <span>Elige una fecha y hora</span>
+                          )}
+                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                            mode="single"
+                            selected={field.value}
+                            onSelect={field.onChange}
+                            disabled={(date) =>
+                                date < new Date(new Date().setHours(0,0,0,0))
+                            }
+                            initialFocus
+                        />
+                        <div className="p-2 border-t border-border">
+                            <Input
+                                type="time"
+                                onChange={e => {
+                                    const newDate = new Date(field.value);
+                                    const [hours, minutes] = e.target.value.split(':');
+                                    newDate.setHours(parseInt(hours), parseInt(minutes));
+                                    field.onChange(newDate);
+                                }}
+                                value={field.value ? format(field.value, 'HH:mm') : ''}
+                            />
+                        </div>
+                    </PopoverContent>
+                  </Popover>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <FormField
               control={form.control}
               name="location"

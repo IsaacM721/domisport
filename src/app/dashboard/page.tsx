@@ -4,9 +4,8 @@
 import { useState, useMemo, useEffect }from 'react';
 import { GameCard, type Game } from '@/components/game-card';
 import { db } from '@/lib/firebase';
-import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
+import { collection, query, orderBy, onSnapshot, where, Timestamp } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
-import { allGames as mockGames } from '@/lib/game-data'; // Keep for structure reference, but phase out
 
 export default function DashboardPage() {
   const [games, setGames] = useState<Game[]>([]);
@@ -17,7 +16,14 @@ export default function DashboardPage() {
   const [costFilters, setCostFilters] = useState<string[]>([]);
 
   useEffect(() => {
-    const q = query(collection(db, 'games'), orderBy('createdAt', 'desc'));
+    const gamesCollection = collection(db, 'games');
+    // Query for games that are happening in the future
+    const q = query(
+      gamesCollection,
+      where('gameDateTime', '>=', Timestamp.now()),
+      orderBy('gameDateTime', 'asc')
+    );
+    
     const unsubscribe = onSnapshot(q, (querySnapshot) => {
       const gamesData: Game[] = [];
       querySnapshot.forEach((doc) => {
@@ -36,7 +42,8 @@ export default function DashboardPage() {
           host: data.host,
           cost: data.cost,
           gender: data.gender,
-        });
+          gameDateTime: data.gameDateTime,
+        } as Game);
       });
       setGames(gamesData);
       setLoading(false);
@@ -95,4 +102,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-

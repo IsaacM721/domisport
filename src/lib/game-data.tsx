@@ -1,5 +1,6 @@
 
 
+import { Timestamp } from 'firebase/firestore';
 import type { Game } from '@/components/game-card';
 import { Orbit, Volleyball, Disc, Waves, CircleDot, Rocket, Footprints, Zap, Diamond } from 'lucide-react';
 import { YogaIcon } from '@/components/icons';
@@ -20,7 +21,7 @@ export const allGames: Game[] = [
     dataAiHint: "soccer game action",
     host: "Carlos R.",
     cost: "Gratis",
-    gender: "Mixto"
+    gender: "Mixto",
+    gameDateTime: Timestamp.fromDate(new Date()),
   },
 ];
-

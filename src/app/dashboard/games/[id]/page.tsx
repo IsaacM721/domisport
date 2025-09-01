@@ -3,13 +3,19 @@
 
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
-import { allGames } from '@/lib/game-data';
 import type { Game } from '@/components/game-card';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Users, MapPin, Trophy, UserCircle, DollarSign, Calendar, Info, MessageSquare } from 'lucide-react';
 import Link from 'next/link';
+import { db } from '@/lib/firebase';
+import { doc, onSnapshot } from 'firebase/firestore';
+import { useEffect, useState } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
+import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
+
 
 function GameNotFound() {
     return (
@@ -24,16 +30,72 @@ function GameNotFound() {
     )
 }
 
+function GameDetailsSkeleton() {
+    return (
+        <div className="space-y-8">
+            <Skeleton className="h-64 md:h-80 rounded-lg -mx-4 md:-mx-6 lg:-mx-8 mt-[-1rem] md:mt-[-1.5rem] lg:mt-[-2rem]" />
+             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div className="lg:col-span-2 space-y-8">
+                    <Card>
+                        <CardHeader><Skeleton className="h-6 w-48" /></CardHeader>
+                        <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            {Array.from({ length: 7 }).map((_, i) => <Skeleton key={i} className="h-6 w-full" />)}
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader><Skeleton className="h-6 w-40" /></CardHeader>
+                        <CardContent className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                           {Array.from({ length: 4 }).map((_, i) => (
+                                <div key={i} className="flex flex-col items-center text-center gap-2">
+                                    <Skeleton className="size-10 rounded-full" />
+                                    <Skeleton className="h-4 w-16" />
+                                </div>
+                            ))}
+                        </CardContent>
+                    </Card>
+                </div>
+                 <div className="space-y-8">
+                     <Card><CardContent className="p-6"><Skeleton className="h-24 w-full" /></CardContent></Card>
+                    <Card><CardContent className="p-6"><Skeleton className="aspect-video w-full" /></CardContent></Card>
+                 </div>
+            </div>
+        </div>
+    )
+}
+
+
 export default function GameDetailsPage() {
     const params = useParams();
-    const gameId = params.id ? parseInt(params.id as string) : NaN;
-    const game: Game | undefined = allGames.find(g => g.id === gameId);
+    const gameId = params.id as string;
+    const [game, setGame] = useState<Game | null>(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        if (!gameId) return;
+
+        const unsub = onSnapshot(doc(db, 'games', gameId), (doc) => {
+            if (doc.exists()) {
+                setGame({ id: doc.id, ...doc.data() } as Game);
+            } else {
+                setGame(null);
+            }
+            setLoading(false);
+        });
+
+        return () => unsub();
+    }, [gameId]);
+
+
+    if (loading) {
+        return <GameDetailsSkeleton />;
+    }
 
     if (!game) {
         return <GameNotFound />;
     }
 
     const spotsLeft = game.maxPlayers - game.players;
+    const gameDate = game.gameDateTime.toDate();
 
     return (
         <div className="animate-in fade-in-50 duration-500 space-y-8">
@@ -41,7 +103,7 @@ export default function GameDetailsPage() {
                 <Image
                     src={game.image}
                     alt={game.title}
-                    layout="fill"
+                    fill
                     objectFit="cover"
                     className="w-full h-full"
                     data-ai-hint={game.dataAiHint}
@@ -64,7 +126,7 @@ export default function GameDetailsPage() {
                         </CardHeader>
                         <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
                             <div className="flex items-center gap-3">
-                                {game.icon}
+                                {/* game.icon was here */}
                                 <span className="text-muted-foreground">Deporte: <span className="font-semibold text-foreground">{game.sport}</span></span>
                             </div>
                             <div className="flex items-center gap-3">
@@ -85,7 +147,7 @@ export default function GameDetailsPage() {
                             </div>
                             <div className="flex items-center gap-3">
                                 <Calendar className="size-4 shrink-0 text-accent" />
-                                <span className="text-muted-foreground">Hora: <span className="font-semibold text-foreground">Mañana, 7:00 PM</span></span>
+                                <span className="text-muted-foreground">Hora: <span className="font-semibold text-foreground">{format(gameDate, "EEEE, dd 'de' MMMM 'a las' hh:mm a", { locale: es })}</span></span>
                             </div>
                             <div className="flex items-center gap-3">
                                 <UserCircle className="size-4 shrink-0 text-accent" />
