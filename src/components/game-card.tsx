@@ -71,10 +71,6 @@ export function GameCard({ game }: GameCardProps) {
             <span>Anfitrión: {game.host}</span>
           </div>
            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <DollarSign className="size-4 shrink-0 text-accent" />
-            <span>Costo: {game.cost}</span>
-          </div>
-           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Calendar className="size-4 shrink-0 text-accent" />
             <span>Mañana, 7:00 PM</span>
           </div>
