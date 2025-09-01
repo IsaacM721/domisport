@@ -8,12 +8,12 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { LayoutDashboard, PlusCircle, Users, Bell, User } from 'lucide-react';
+import { LayoutDashboard, PlusCircle, MessageSquare, Bell, User } from 'lucide-react';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/dashboard/create-game', label: 'Create Game', icon: PlusCircle },
-  { href: '/dashboard/friends', label: 'Amigos', icon: Users },
+  { href: '/dashboard/chat', label: 'Chat', icon: MessageSquare },
   { href: '/dashboard/profile', label: 'Mi Perfil', icon: User },
   { href: '/dashboard/notifications', label: 'Notification Center', icon: Bell },
 ];

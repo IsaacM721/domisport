@@ -16,7 +16,7 @@ import {
 const titles: Record<string, string> = {
   '/dashboard': 'Find a Game',
   '/dashboard/create-game': 'Create a New Game',
-  '/dashboard/games': 'Find a Game',
+  '/dashboard/chat': 'Chat',
   '/dashboard/friends': 'Amigos',
   '/dashboard/notifications': 'Notification Center',
   '/dashboard/profile': 'Mi Perfil'

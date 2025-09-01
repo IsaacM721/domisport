@@ -1,15 +1,10 @@
 
-'use client';
+import { ChatInterface } from "@/components/chat-interface";
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-
-export default function OldChatPage() {
-    const router = useRouter();
-
-    useEffect(() => {
-        router.replace('/dashboard/friends');
-    }, [router]);
-
-    return null;
+export default function ChatPage() {
+    return (
+        <div className="animate-in fade-in-50 duration-500">
+            <ChatInterface />
+        </div>
+    )
 }
