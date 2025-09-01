@@ -5,16 +5,16 @@ import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Users, MapPin, Trophy, UserCircle, DollarSign, Calendar } from 'lucide-react';
+import { Users, MapPin, Trophy, UserCircle, Calendar } from 'lucide-react';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 
 export interface Game {
-  id: number;
+  id: string; // Firestore IDs are strings
   title: string;
   subtitle: string;
   sport: string;
-  icon: ReactNode;
+  icon?: ReactNode; // Keep for now, but phase out as it's not in Firestore
   location: string;
   level: string;
   players: number;
@@ -55,7 +55,7 @@ export function GameCard({ game }: GameCardProps) {
       <CardContent className="p-4 flex-grow">
          <Link href={`/dashboard/games/${game.id}`} className="flex flex-col gap-3">
            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            {game.icon}
+            {/* Sport Icon can be mapped here based on game.sport */}
             <span className="font-semibold">{game.sport}</span>
           </div>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -90,3 +90,4 @@ export function GameCard({ game }: GameCardProps) {
     </Card>
   );
 }
+

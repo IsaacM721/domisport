@@ -22,6 +22,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { getGameTitleSuggestion, getEnhancedDescription } from '@/lib/actions';
 import { Sparkles, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { db } from '@/lib/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { useAuth } from '@/hooks/use-auth';
 
 const formSchema = z.object({
   sport: z.string({ required_error: 'Por favor selecciona un deporte.' }),
@@ -33,13 +36,16 @@ const formSchema = z.object({
   maxPlayers: z.coerce.number().min(2, 'Se necesitan al menos 2 jugadores.'),
   gender: z.string({ required_error: 'Por favor selecciona un género.' }),
   description: z.string().min(10, 'La descripción debe tener al menos 10 caracteres.'),
+  cost: z.string().min(1, 'El costo es requerido'),
 });
 
 type FormData = z.infer<typeof formSchema>;
 
 export function CreateGameForm() {
   const [isSuggesting, setIsSuggesting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const { user } = useAuth();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -50,6 +56,7 @@ export function CreateGameForm() {
       maxPlayers: 10,
       gender: '',
       description: '',
+      cost: 'Gratis'
     },
   });
 
@@ -85,13 +92,32 @@ export function CreateGameForm() {
   };
 
   const onSubmit = async (data: FormData) => {
+    if (!user) {
+        toast({
+            title: '¡Error!',
+            description: 'Debes iniciar sesión para crear un juego.',
+            variant: 'destructive',
+        });
+        return;
+    }
+
+    setIsSubmitting(true);
     try {
         const titleSuggestion = await getGameTitleSuggestion(data);
         const finalGameData = {
             ...data,
-            ...titleSuggestion
+            ...titleSuggestion,
+            host: user.displayName || 'Anónimo',
+            hostId: user.uid,
+            players: [user.uid], // The host is the first player
+            playerCount: 1,
+            createdAt: serverTimestamp(),
+            image: 'https://placehold.co/400x200.png',
+            dataAiHint: data.sport.toLowerCase(),
         };
-        console.log(finalGameData);
+        
+        await addDoc(collection(db, 'games'), finalGameData);
+        
         toast({
           title: '¡Juego Creado!',
           description: 'Tu juego ha sido creado con éxito. ¡A reunir al equipo!',
@@ -104,6 +130,8 @@ export function CreateGameForm() {
             description: 'No se pudo crear el juego. Inténtalo de nuevo.',
             variant: 'destructive',
         });
+    } finally {
+        setIsSubmitting(false);
     }
   };
 
@@ -204,8 +232,19 @@ export function CreateGameForm() {
               name="location"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Ubicación</FormLabel>
+                  <FormLabel>Ubicación (Enlace de Mapa)</FormLabel>
                   <FormControl><Input placeholder="Pega aquí el enlace de Google Maps o Waze" {...field} /></FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="cost"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Costo por Jugador</FormLabel>
+                  <FormControl><Input placeholder="Escribe 'Gratis' o un monto, ej: RD$200" {...field} /></FormControl>
                   <FormMessage />
                 </FormItem>
               )}
@@ -231,7 +270,10 @@ export function CreateGameForm() {
             </Button>
             
             <div className="pt-8 border-t">
-                <Button type="submit" className="w-full md:w-auto">Crear Juego</Button>
+                <Button type="submit" disabled={isSubmitting} className="w-full md:w-auto">
+                 {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                 Crear Juego
+                </Button>
             </div>
           </form>
         </Form>
