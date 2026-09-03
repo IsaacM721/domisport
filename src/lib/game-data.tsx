@@ -17,7 +17,7 @@ export const allGames: Game[] = [
     level: "Intermedio",
     players: 8,
     maxPlayers: 10,
-    image: "https://placehold.co/400x200.png",
+    image: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=400&h=200&fit=crop",
     dataAiHint: "soccer game action",
     host: "Carlos R.",
     cost: "Gratis",
